@@ -1,0 +1,25 @@
+# Campaign Uplift
+
+Most marketing models predict who will buy. Some of those people would have bought anyway. This project asks a different question: whose behavior does an email change, which email should they get, and is targeting worth it at all?
+
+**Status:** phase 1 of 6. The data is checked and the held-back customers are set aside. No targeting model has been built yet.
+
+## Run it
+
+Needs macOS or Linux with Python 3.13. Raw data goes to `UPLIFT_LOCAL_DIR`, outside this repo.
+
+```
+make setup    # environment
+make data     # download both files and check them
+make phase1   # data checks, average effects, split
+make test
+```
+
+Results: [docs/results/phase1.md](docs/results/phase1.md). Reasoning: [docs/explain.md](docs/explain.md).
+
+## Data
+
+Neither file is stored here. `make data` fetches them from the source.
+
+- **Hillstrom email test**, by Kevin Hillstrom, [MineThatData](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html). 64,000 past customers of one retailer, 2008. It tests emails, not discounts.
+- **Criteo uplift v2.1**, from [Criteo](https://huggingface.co/datasets/criteo/criteo-uplift), described in Diemert and others, 2018. License CC BY-NC-SA 4.0, non-commercial use. Criteo changed the sampling, so the file cannot show how well the ads really worked. It is used here only to compare methods.
