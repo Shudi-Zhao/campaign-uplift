@@ -117,3 +117,27 @@ The real pattern is one simple split on past purchases, which a simple model can
 
 **3. You compared many methods and volumes. How do you know the final result will not be luck?**
 The method was chosen by a rule fixed before the comparison. The final test has one main comparison, written down before opening the held-back customers. The three volume comparisons use wider intervals. Everything else is reported but cannot decide the result.
+
+## Phase 4, part 1: the final test
+
+### What was done and why
+
+The 32,001 held-back customers were opened once, after the analysis plan was committed and approved. All models were trained on the development customers only.
+
+### What was found
+
+- **Main result: we cannot tell them apart.** The uplift model was ahead of the men's email for everyone by 3.1 visits per 1,000, with an interval from 2.3 behind to 8.6 ahead. By the rule set in advance, use the simpler choice.
+- **With fewer emails: also no clear difference** from the likely visitors model at 10%, 30% or 50%.
+- **The customer pattern held.** The women's email added 81 visits per 1,000 among women's only buyers and 13 among men's only buyers. The difference is 68 (50 to 86).
+- **None of the other four uplift methods** clearly beat the men's email for everyone either.
+
+### Three hard questions
+
+**1. The uplift model was behind in development and ahead in the final test. Which is right?**
+Both agree with a small or zero difference. It was 3.4 behind, then 3.1 ahead, and both intervals include zero. The two results differ by about 6.5, which is about 1.7 times the standard error of that difference, so luck can explain it. This is why the rule uses the interval and not the sign.
+
+**2. You found no difference. Does that prove the uplift model is no better?**
+No. It could be up to about 9 visits per 1,000 better, or about 2 worse. The test could usually catch a gap of 7 or more. A gain of 3 could be real, and this data is too small to show it. The advice to use the simple choice is about cost and proof: a model has to be built and maintained, and there is no evidence yet that it pays.
+
+**3. If the women's email clearly works better for some customers, why does targeting not win?**
+It works better for women's buyers than for men's buyers. But what matters for the choice is whether it beats the men's email for the same person. For women's only buyers the two emails were about equal, 81 and 76 visits per 1,000. A difference between customers is only useful if it changes which email is best.

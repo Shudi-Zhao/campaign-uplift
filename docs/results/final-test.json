@@ -1,0 +1,1462 @@
+{
+ "made_on": "2026-12-27",
+ "code_version": "d1eace6",
+ "plan_commit": "5b8b4a84fb927d76834008d9e441603d6889e622",
+ "times_opened": 1,
+ "customers": 32001,
+ "main": {
+  "visit": {
+   "value": 0.0031189684473365976,
+   "low": -0.002313408139288106,
+   "high": 0.008551345033961301,
+   "se": 0.002771671637578342,
+   "differ": 0.28070997781319335,
+   "skipped": 0.0,
+   "verdict": "cannot tell"
+  },
+  "conversion": {
+   "value": 0.0004173421966861143,
+   "low": -0.001067986406773206,
+   "high": 0.0019026708001454345,
+   "se": 0.0007578346414400483,
+   "differ": 0.28070997781319335,
+   "skipped": 0.0
+  },
+  "spend": {
+   "value": 0.15952259466059174,
+   "low": -0.04333853721290609,
+   "high": 0.36238372653408957,
+   "se": 0.10350247936882544,
+   "differ": 0.28070997781319335,
+   "skipped": 0.0
+  }
+ },
+ "fewer_emails": [
+  {
+   "volume": 0.1,
+   "value": 0.0009635471999308639,
+   "low": -0.0022812915056411084,
+   "high": 0.004208385905502836,
+   "se": 0.001355416075698703,
+   "differ": 0.05856066997906315,
+   "skipped": 0.0,
+   "verdict": "cannot tell"
+  },
+  {
+   "volume": 0.3,
+   "value": 0.0011291177319603235,
+   "low": -0.00569025820555435,
+   "high": 0.007948493669474997,
+   "se": 0.0028485519961495313,
+   "differ": 0.3024280491234649,
+   "skipped": 0.0,
+   "verdict": "cannot tell"
+  },
+  {
+   "volume": 0.5,
+   "value": -0.001980270418799655,
+   "low": -0.010217254040709566,
+   "high": 0.0062567132031102575,
+   "se": 0.003440707236767146,
+   "differ": 0.46426674166432297,
+   "skipped": 0.0,
+   "verdict": "cannot tell"
+  }
+ ],
+ "pattern": {
+  "value": 0.06794358633848613,
+  "low": 0.049662908394183816,
+  "high": 0.08622426428278844,
+  "se": 0.009327047888888758,
+  "holds": true
+ },
+ "lift_by_kind": {
+  "men's only": {
+   "customers": 14391,
+   "men's vs none": {
+    "diff": 0.07465531591832755,
+    "low": 0.061099767146109984,
+    "high": 0.08821086469054512,
+    "se": 0.006916223399583872
+   },
+   "women's vs none": {
+    "diff": 0.013116215366556369,
+    "low": 0.0009805637940587739,
+    "high": 0.025251866939053964,
+    "se": 0.006191772740837111
+   }
+  },
+  "women's only": {
+   "customers": 14405,
+   "men's vs none": {
+    "diff": 0.07561129672165377,
+    "low": 0.06202949585798816,
+    "high": 0.08919309758531939,
+    "se": 0.0069296175699130845
+   },
+   "women's vs none": {
+    "diff": 0.0810598017050425,
+    "low": 0.0673883296916038,
+    "high": 0.0947312737184812,
+    "se": 0.0069753689972252165
+   }
+  },
+  "both": {
+   "customers": 3205,
+   "men's vs none": {
+    "diff": 0.14626989746136748,
+    "low": 0.11003523314092224,
+    "high": 0.18250456178181274,
+    "se": 0.018487413343438782
+   },
+   "women's vs none": {
+    "diff": 0.07619948032545198,
+    "low": 0.041237886523417616,
+    "high": 0.11116107412748635,
+    "se": 0.017837875633331512
+   }
+  }
+ },
+ "gains": [
+  {
+   "method": "random pick, men's",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.011482291408220251,
+   "low": 0.008546219632780513,
+   "high": 0.01441836318365999,
+   "se": 0.0014980233303260153,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0014961526355179195,
+   "low": 0.000680448693646168,
+   "high": 0.002311856577389671,
+   "se": 0.0004161831280094533,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.18019333188598005,
+   "low": 0.06312165733910234,
+   "high": 0.29726500643285775,
+   "se": 0.059731543778520496,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.010681999928234525,
+   "low": 0.007306015173200127,
+   "high": 0.014057984683268923,
+   "se": 0.001722472852391031,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0007392601212558547,
+   "low": -0.0002976478769828344,
+   "high": 0.0017761681194945439,
+   "se": 0.0005290444142941846,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.1345665408942191,
+   "low": -0.012583293780245308,
+   "high": 0.2817163755686835,
+   "se": 0.0750778258351498,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.013135396874475713,
+   "low": 0.009412432455847096,
+   "high": 0.01685836129310433,
+   "se": 0.0018995065460359912,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0016966112562377701,
+   "low": 0.0006312960745180984,
+   "high": 0.0027619264379574416,
+   "se": 0.0005435381415795096,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.21355556156100045,
+   "low": 0.01219737514979033,
+   "high": 0.4149137479722106,
+   "se": 0.1027356563689424,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.01383972826432619,
+   "low": 0.010113890548388167,
+   "high": 0.017565565980264215,
+   "se": 0.0019009725409889957,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0017926711876554357,
+   "low": 0.0006825033571046825,
+   "high": 0.002902839018206189,
+   "se": 0.0005664225665918432,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.1731519234873378,
+   "low": -0.014713937108638858,
+   "high": 0.3610177840833144,
+   "se": 0.09585169017279838,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.014751977110242686,
+   "low": 0.011130015847482327,
+   "high": 0.018373938373003044,
+   "se": 0.0018479733767201474,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0014462092267097098,
+   "low": 0.0004862337115064001,
+   "high": 0.0024061847419130193,
+   "se": 0.0004897924261749063,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.2267200137385411,
+   "low": 0.03444654511273568,
+   "high": 0.4189934823643465,
+   "se": 0.09810051110246618,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.014513356300563886,
+   "low": 0.010855651717856407,
+   "high": 0.018171060883271365,
+   "se": 0.0018662100995523313,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0013317421204571878,
+   "low": 0.0003248227597400194,
+   "high": 0.002338661481174356,
+   "se": 0.0005137438078758691,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.18047763808975953,
+   "low": -0.019810816994455277,
+   "high": 0.38076609317397436,
+   "se": 0.10218986505061552,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.00912985619750406,
+   "low": 0.005794354460321037,
+   "high": 0.012465357934687085,
+   "se": 0.0017018178719063388,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.001262295936735563,
+   "low": 0.00034827366570805516,
+   "high": 0.0021763182077630706,
+   "se": 0.0004663464626070677,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.13669829071113887,
+   "low": -0.016239992380303797,
+   "high": 0.28963657380258157,
+   "se": 0.07803117011220631,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.01146131067576422,
+   "low": 0.00805008467283689,
+   "high": 0.01487253667869155,
+   "se": 0.0017404534113048228,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0012697163071801942,
+   "low": 0.00025069982801052826,
+   "high": 0.00228873278634986,
+   "se": 0.0005199159205003449,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.2014641410472232,
+   "low": 0.0065441798717632005,
+   "high": 0.3963841022226832,
+   "se": 0.09945078721495079,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.1,
+   "outcome": "visit",
+   "value": 0.008626869310172014,
+   "low": 0.0051974720558257675,
+   "high": 0.01205626656451826,
+   "se": 0.0017497246283079153,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0001249960938720665
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.1,
+   "outcome": "conversion",
+   "value": 0.0009188055403816522,
+   "low": -4.2326991843818097e-05,
+   "high": 0.0018799380726071224,
+   "se": 0.0004903827518295035,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0001249960938720665
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.1,
+   "outcome": "spend",
+   "value": 0.10398090107750528,
+   "low": -0.050194032519091616,
+   "high": 0.2581558346741022,
+   "se": 0.07866212584144867,
+   "differ": 0.0999968750976532,
+   "skipped": 0.0001249960938720665
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.028800001465186256,
+   "low": 0.023695219977298072,
+   "high": 0.03390478295307444,
+   "se": 0.002604528209780409,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.003138619210196802,
+   "low": 0.0017305015967032918,
+   "high": 0.004546736823690312,
+   "se": 0.0007184405553370176,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.3452849452034781,
+   "low": 0.16316649117593512,
+   "high": 0.527403399231021,
+   "se": 0.09291928599916636,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.027331867510955843,
+   "low": 0.021690695031337342,
+   "high": 0.03297303999057435,
+   "se": 0.002878202111934378,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.0024925428744659982,
+   "low": 0.0008310209529782326,
+   "high": 0.004154064795953764,
+   "se": 0.0008477308433183664,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.3476367421259643,
+   "low": 0.08707907070639914,
+   "high": 0.6081944135455295,
+   "se": 0.13294003026321444,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.031802906736338205,
+   "low": 0.025792828605884104,
+   "high": 0.037812984866792305,
+   "se": 0.003066422739326249,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.0021599120223918253,
+   "low": 0.0004541007966536385,
+   "high": 0.003865723248130012,
+   "se": 0.0008703278423447616,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.275692643681407,
+   "low": 0.017540001825878393,
+   "high": 0.5338452855369356,
+   "se": 0.13171295181534137,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.03127864339547446,
+   "low": 0.025277879817366653,
+   "high": 0.03727940697358227,
+   "se": 0.0030616703293739407,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.0023349279111576824,
+   "low": 0.000592200336368625,
+   "high": 0.00407765548594674,
+   "se": 0.0008891630604110434,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.3262004478017427,
+   "low": 0.04621319702537435,
+   "high": 0.606187698578111,
+   "se": 0.14285326311344088,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.032549627771344396,
+   "low": 0.026883202361024337,
+   "high": 0.038216053181664454,
+   "se": 0.0028910864970050983,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.0031412502818400035,
+   "low": 0.001554711218366714,
+   "high": 0.004727789345313293,
+   "se": 0.0008094735801207099,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.5441510535160919,
+   "low": 0.24908292217812755,
+   "high": 0.8392191848540563,
+   "se": 0.15054773131824062,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.029697296489711745,
+   "low": 0.024505162585782458,
+   "high": 0.03488943039364103,
+   "se": 0.0026490965879394602,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.0022560664988664904,
+   "low": 0.0008397631094856576,
+   "high": 0.003672369888247323,
+   "se": 0.0007226170483500989,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.3552018887060453,
+   "low": 0.10183544617186785,
+   "high": 0.6085683312402228,
+   "se": 0.12927096851406436,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.029114860254022268,
+   "low": 0.023684489235344112,
+   "high": 0.03454523127270043,
+   "se": 0.0027706483698232364,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.002726537641946929,
+   "low": 0.0011778432342656774,
+   "high": 0.00427523204962818,
+   "se": 0.0007901647274629307,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.38279827872814937,
+   "low": 0.1319947611200218,
+   "high": 0.633601796336277,
+   "se": 0.1279633297277061,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.029967018409748483,
+   "low": 0.024459227939741146,
+   "high": 0.03547480887975582,
+   "se": 0.0028101488157191083,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.0024818113223029348,
+   "low": 0.0009435672182758527,
+   "high": 0.004020055426330017,
+   "se": 0.0007848328419096245,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.4108609345368392,
+   "low": 0.1469152401037616,
+   "high": 0.6748066289699168,
+   "se": 0.1346686451970789,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.3,
+   "outcome": "visit",
+   "value": 0.026373185924569807,
+   "low": 0.02098518452068012,
+   "high": 0.03176118732845949,
+   "se": 0.0027490308221934457,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.3,
+   "outcome": "conversion",
+   "value": 0.0017053052611639837,
+   "low": 0.0002026300756059426,
+   "high": 0.003207980446722025,
+   "se": 0.000766685101058464,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.3,
+   "outcome": "spend",
+   "value": 0.29495269379772127,
+   "low": 0.027466523884519922,
+   "high": 0.5624388637109226,
+   "se": 0.13647504343094982,
+   "differ": 0.2999906252929596,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.041476329570372915,
+   "low": 0.03484480591778825,
+   "high": 0.04810785322295758,
+   "se": 0.0033834926074628323,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0031419863623523337,
+   "low": 0.0014502697764224943,
+   "high": 0.004833702948282173,
+   "se": 0.0008631365674440368,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.3990130600682227,
+   "low": 0.14708193280207232,
+   "high": 0.6509441873343731,
+   "se": 0.12853865134938752,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.043902831813218746,
+   "low": 0.03680442042213577,
+   "high": 0.05100124320430172,
+   "se": 0.003621705014517787,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0035291650204499992,
+   "low": 0.0015631193659655352,
+   "high": 0.005495210674934463,
+   "se": 0.0010031029498462122,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.4813746285219245,
+   "low": 0.17639818097390914,
+   "high": 0.7863510760699398,
+   "se": 0.15560308758407332,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.047212747091430876,
+   "low": 0.03976149060119046,
+   "high": 0.05466400358167129,
+   "se": 0.003801731332317826,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0034774366692431427,
+   "low": 0.001441125686888184,
+   "high": 0.005513747651598101,
+   "se": 0.0010389532656809614,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.46151517042557144,
+   "low": 0.13774113579405328,
+   "high": 0.7852892050570897,
+   "se": 0.16519386947178952,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.05005509435085279,
+   "low": 0.04265384474693158,
+   "high": 0.057456343954774,
+   "se": 0.0037762171459788676,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0032354921424952083,
+   "low": 0.001208526171649032,
+   "high": 0.005262458113341384,
+   "se": 0.001034185315054065,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.47808728523466754,
+   "low": 0.1504770004012157,
+   "high": 0.8056975700681194,
+   "se": 0.167151175948946,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.048382849967214245,
+   "low": 0.04133876857694717,
+   "high": 0.05542693135748132,
+   "se": 0.0035939851169867858,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.00393626257128156,
+   "low": 0.00203289911270536,
+   "high": 0.005839626029857759,
+   "se": 0.0009711216499842283,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.5746057688315686,
+   "low": 0.25685387059441633,
+   "high": 0.8923576670687208,
+   "se": 0.1621212944439483,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.04271008931668348,
+   "low": 0.0360736534754407,
+   "high": 0.04934652515792626,
+   "se": 0.0033859988722191544,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0031341483246761673,
+   "low": 0.001365756944428628,
+   "high": 0.004902539704923706,
+   "se": 0.0009022570793118572,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.5156302203039967,
+   "low": 0.20037935254638467,
+   "high": 0.8308810880616089,
+   "se": 0.16084523503710818,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.04548488228614369,
+   "low": 0.03874140755975857,
+   "high": 0.05222835701252881,
+   "se": 0.003440611551832985,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0029632749916253982,
+   "low": 0.001115666461318346,
+   "high": 0.0048108835219324506,
+   "se": 0.0009426747352914405,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.4118814825241369,
+   "low": 0.11026753889781304,
+   "high": 0.7134954261504608,
+   "se": 0.1538874928342644,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.04646669902952482,
+   "low": 0.03962766383793291,
+   "high": 0.05330573422111673,
+   "se": 0.00348936778713147,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0034065320293270767,
+   "low": 0.0015034645061241336,
+   "high": 0.00530959955253002,
+   "se": 0.0009709706597744127,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.42745989786563743,
+   "low": 0.11931943472021217,
+   "high": 0.7356003610110626,
+   "se": 0.15721741091979136,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.5,
+   "outcome": "visit",
+   "value": 0.04497817751696651,
+   "low": 0.03818299884543476,
+   "high": 0.051773356188498265,
+   "se": 0.0034669916004228924,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.5,
+   "outcome": "conversion",
+   "value": 0.0030445670629115885,
+   "low": 0.0012136799238843805,
+   "high": 0.004875454201938797,
+   "se": 0.0009341432564419613,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 0.5,
+   "outcome": "spend",
+   "value": 0.42294927220383427,
+   "low": 0.12398028281795037,
+   "high": 0.7219182615897182,
+   "se": 0.152538001587842,
+   "differ": 0.49998437548826596,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08286985437561371,
+   "low": 0.07345231493374502,
+   "high": 0.09228739381748241,
+   "se": 0.004804955354360107,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.006569782396657986,
+   "low": 0.004059890635808026,
+   "high": 0.009079674157507945,
+   "se": 0.0012805805518099646,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "random pick, men's",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.7930127757844515,
+   "low": 0.41116822044865137,
+   "high": 1.1748573311202517,
+   "se": 0.19482223058573592,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08534147701055922,
+   "low": 0.07590156042211985,
+   "high": 0.09478139359899859,
+   "se": 0.004816372475668036,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.0065566798694104145,
+   "low": 0.004048825688923397,
+   "high": 0.009064534049897432,
+   "se": 0.001279540950889226,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "simple rule",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.8599941514120127,
+   "low": 0.4748079410452851,
+   "high": 1.2451803617787403,
+   "se": 0.1965271879509151,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08286985437561371,
+   "low": 0.07345231493374502,
+   "high": 0.09228739381748241,
+   "se": 0.004804955354360107,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.006569782396657986,
+   "low": 0.004059890635808026,
+   "high": 0.009079674157507945,
+   "se": 0.0012805805518099646,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, logistic",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.7930127757844515,
+   "low": 0.41116822044865137,
+   "high": 1.1748573311202517,
+   "se": 0.19482223058573592,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08286985437561371,
+   "low": 0.07345231493374502,
+   "high": 0.09228739381748241,
+   "se": 0.004804955354360107,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.006569782396657986,
+   "low": 0.004059890635808026,
+   "high": 0.009079674157507945,
+   "se": 0.0012805805518099646,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "likely visitors, LightGBM",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.7930127757844515,
+   "low": 0.41116822044865137,
+   "high": 1.1748573311202517,
+   "se": 0.19482223058573592,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08603261314335937,
+   "low": 0.07656708917583381,
+   "high": 0.09549813711088494,
+   "se": 0.004829437705074382,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.006993160067712432,
+   "low": 0.0044503560594589976,
+   "high": 0.009535964075965866,
+   "se": 0.0012973728233328509,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, logistic",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.9542155807623619,
+   "low": 0.5523961709047955,
+   "high": 1.3560349906199283,
+   "se": 0.20501367016285332,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08563050727068464,
+   "low": 0.07618976012891493,
+   "high": 0.09507125441245434,
+   "se": 0.004816796235153864,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.006751300451160937,
+   "low": 0.00422832997802583,
+   "high": 0.009274270924296044,
+   "se": 0.0012872534868170924,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, linear",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.9156793279511001,
+   "low": 0.5205533810684846,
+   "high": 1.3108052748337156,
+   "se": 0.20159857527960645,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08199540212707684,
+   "low": 0.07259262074588346,
+   "high": 0.09139818350827023,
+   "se": 0.004797425593205448,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.006843900388109131,
+   "low": 0.0043153648512194755,
+   "high": 0.009372435924998786,
+   "se": 0.001290092857233307,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "two-model, LightGBM",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.8537826251612881,
+   "low": 0.4666040677266425,
+   "high": 1.2409611825959337,
+   "se": 0.19754371023583123,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08476357937716861,
+   "low": 0.07532553621924602,
+   "high": 0.09420162253509119,
+   "se": 0.004815416626207762,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.007043371153616525,
+   "low": 0.0045004823936274155,
+   "high": 0.009586259913605635,
+   "se": 0.0012974160648088903,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "X-learner, LightGBM",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.8827462353419966,
+   "low": 0.4940950363082066,
+   "high": 1.2713974343757866,
+   "se": 0.19829507179694172,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08339504868795841,
+   "low": 0.0739806531419902,
+   "high": 0.09280944423392662,
+   "se": 0.004803351296364505,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.007025459481779427,
+   "low": 0.004484425165929522,
+   "high": 0.009566493797629331,
+   "se": 0.0012964699024539527,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "causal forest",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.8456939540646387,
+   "low": 0.4597880777933104,
+   "high": 1.231599830335967,
+   "se": 0.1968943711799322,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "men's to all",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.08286985437561371,
+   "low": 0.07345231493374502,
+   "high": 0.09228739381748241,
+   "se": 0.004804955354360107,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "men's to all",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.006569782396657986,
+   "low": 0.004059890635808026,
+   "high": 0.009079674157507945,
+   "se": 0.0012805805518099646,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "men's to all",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.7930127757844515,
+   "low": 0.41116822044865137,
+   "high": 1.1748573311202517,
+   "se": 0.19482223058573592,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "women's to all",
+   "volume": 1.0,
+   "outcome": "visit",
+   "value": 0.050281706492362535,
+   "low": 0.041293678203268847,
+   "high": 0.059269734781456224,
+   "se": 0.0045858129843150755,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "women's to all",
+   "volume": 1.0,
+   "outcome": "conversion",
+   "value": 0.003251629681481334,
+   "low": 0.0009897085617264646,
+   "high": 0.005513550801236203,
+   "se": 0.0011540625938010161,
+   "differ": 1.0,
+   "skipped": 0.0
+  },
+  {
+   "method": "women's to all",
+   "volume": 1.0,
+   "outcome": "spend",
+   "value": 0.48116819165040525,
+   "low": 0.14905676060509632,
+   "high": 0.8132796226957142,
+   "se": 0.1694477213178209,
+   "differ": 1.0,
+   "skipped": 0.0
+  }
+ ],
+ "other_uplift_methods_vs_mens_to_all": {
+  "X-learner, linear": {
+   "value": 0.0029030869383221995,
+   "low": -0.002050543616792566,
+   "high": 0.007856717493436964,
+   "se": 0.002527408969852697,
+   "differ": 0.2622418049435955,
+   "skipped": 0.0
+  },
+  "two-model, LightGBM": {
+   "value": -0.0009061548357041981,
+   "low": -0.005681598041914268,
+   "high": 0.003869288370505872,
+   "se": 0.002436495386587793,
+   "differ": 0.2242429924064873,
+   "skipped": 0.0
+  },
+  "X-learner, LightGBM": {
+   "value": 0.0019247935169478313,
+   "low": -0.002728749181353839,
+   "high": 0.006578336215249501,
+   "se": 0.002374300107046977,
+   "differ": 0.2206493547076654,
+   "skipped": 0.0
+  },
+  "causal forest": {
+   "value": 0.0006149144339435567,
+   "low": -0.002112470830323295,
+   "high": 0.0033422996982104083,
+   "se": 0.0013915486640469512,
+   "differ": 0.0889034717665073,
+   "skipped": 0.0
+  }
+ },
+ "qini": {
+  "two-model, logistic, men's email": {
+   "value": 0.0029194133072742642,
+   "low": -3.77423054143363e-05,
+   "high": 0.005829426734398426
+  },
+  "two-model, logistic, women's email": {
+   "value": 0.010375934402568277,
+   "low": 0.007681254884448209,
+   "high": 0.013243098629624382
+  },
+  "X-learner, linear, men's email": {
+   "value": 0.002246395412540854,
+   "low": -0.0009695634448161408,
+   "high": 0.0050349232098248
+  },
+  "X-learner, linear, women's email": {
+   "value": 0.009135955302160676,
+   "low": 0.006632685640263263,
+   "high": 0.011610391626491842
+  },
+  "two-model, LightGBM, men's email": {
+   "value": 0.0031800271569705635,
+   "low": 0.000382455171410485,
+   "high": 0.005927750012437145
+  },
+  "two-model, LightGBM, women's email": {
+   "value": 0.00584176619184491,
+   "low": 0.003365627524666465,
+   "high": 0.008195468630471566
+  },
+  "X-learner, LightGBM, men's email": {
+   "value": 0.0026927661850147666,
+   "low": 3.297178603532629e-05,
+   "high": 0.005379439153470259
+  },
+  "X-learner, LightGBM, women's email": {
+   "value": 0.007431956641179186,
+   "low": 0.004924583641372502,
+   "high": 0.00992714487253715
+  },
+  "causal forest, men's email": {
+   "value": 0.001915320562078937,
+   "low": -0.0005899954800168975,
+   "high": 0.004583144601229097
+  },
+  "causal forest, women's email": {
+   "value": 0.006540841564744968,
+   "low": 0.0039524845837475,
+   "high": 0.009060969757452518
+  }
+ }
+}
