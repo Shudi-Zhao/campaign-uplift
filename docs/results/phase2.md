@@ -1,6 +1,6 @@
 # Phase 2 results: do the measuring tools work?
 
-Made by `make phase2` on 2026-12-27, code version `f3ce90c-edited`. Every row repeats a whole experiment many times on data with a known answer. No targeting model is scored here.
+Made by `make phase2` on 2026-12-27, code version `b06a727`. Every row repeats a whole experiment many times on data with a known answer. No targeting model is scored here.
 
 Good looks like this: the average estimate matches the truth, the stated error matches the real one, and about 95% of intervals contain the truth.
 
@@ -21,11 +21,11 @@ All values are per 1,000 customers. For spend, that is dollars per 1,000 custome
 | match vs nothing, shuffled labels | 0.00 | 0.13 | 4.93 | 4.83 | 94.5% | 2,000 |
 | treat all, no weights | 19.00 | 55.26 | 4.62 | 4.52 | 0.0% | 2,000 |
 | treat all, with weights | 19.00 | 19.10 | 6.24 | 6.13 | 94.7% | 2,000 |
-| Qini, best | 16.67 | 16.79 | 2.81 | from resampling | 95.2% | 1,000 |
-| Qini, random | 0.00 | -0.04 | 2.94 | from resampling | 94.2% | 1,000 |
-| Qini, shuffled labels | 0.00 | 0.05 | 2.89 | from resampling | 94.4% | 1,000 |
 | real data, shuffled labels, visit | 0.00 | -0.18 | 4.84 | 4.82 | 95.0% | 2,000 |
 | real data, shuffled labels, conversion | 0.00 | 0.00 | 1.26 | 1.31 | 95.8% | 2,000 |
 | real data, shuffled labels, spend | 0.00 | -1.78 | 209.72 | 215.09 | 95.5% | 2,000 |
+| Qini, best | 16.67 | 16.70 | 3.72 | from resampling | 94.7% | 1,000 |
+| Qini, random | 0.00 | 0.01 | 3.67 | from resampling | 95.6% | 1,000 |
+| Qini, shuffled labels | 0.00 | -0.13 | 3.86 | from resampling | 94.3% | 1,000 |
 
 "treat all, no weights" is meant to fail. It shows what goes wrong when the chance of treatment differs between customers and is ignored.

@@ -1,6 +1,6 @@
 {
  "made_on": "2026-12-27",
- "code_version": "f3ce90c-edited",
+ "code_version": "b06a727",
  "policy": {
   "match vs nothing, visit": {
    "truth": 0.09999999999999998,
@@ -124,39 +124,6 @@
    "tests": 2000
   }
  },
- "qini_best": {
-  "Qini, best": {
-   "truth": 0.016666666666666666,
-   "average_estimate": 0.016785739411018276,
-   "error_of_average": 8.899992858679088e-05,
-   "real_spread": 0.002814424859265899,
-   "stated_spread": null,
-   "intervals_with_truth": 0.952,
-   "tests": 1000
-  }
- },
- "qini_random": {
-  "Qini, random": {
-   "truth": 0.0,
-   "average_estimate": -3.624396445367575e-05,
-   "error_of_average": 9.302102298857299e-05,
-   "real_spread": 0.002941583029227736,
-   "stated_spread": null,
-   "intervals_with_truth": 0.942,
-   "tests": 1000
-  }
- },
- "qini_shuffled": {
-  "Qini, shuffled labels": {
-   "truth": 0.0,
-   "average_estimate": 4.769779710423274e-05,
-   "error_of_average": 9.15370699706231e-05,
-   "real_spread": 0.0028946563144537124,
-   "stated_spread": null,
-   "intervals_with_truth": 0.944,
-   "tests": 1000
-  }
- },
  "real_shuffled": {
   "real data, shuffled labels, visit": {
    "truth": 0.0,
@@ -184,6 +151,35 @@
    "stated_spread": 0.21508822226963362,
    "intervals_with_truth": 0.9545,
    "tests": 2000
+  }
+ },
+ "qini": {
+  "Qini, best": {
+   "truth": 0.016666666666666666,
+   "average_estimate": 0.016697647247435603,
+   "error_of_average": 0.00011761073933195213,
+   "real_spread": 0.0037191781358531873,
+   "stated_spread": null,
+   "intervals_with_truth": 0.947,
+   "tests": 1000
+  },
+  "Qini, random": {
+   "truth": 0.0,
+   "average_estimate": 9.107669016927333e-06,
+   "error_of_average": 0.00011591176940552507,
+   "real_spread": 0.0036654519894168056,
+   "stated_spread": null,
+   "intervals_with_truth": 0.956,
+   "tests": 1000
+  },
+  "Qini, shuffled labels": {
+   "truth": 0.0,
+   "average_estimate": -0.00012619416560197616,
+   "error_of_average": 0.00012206875272973513,
+   "real_spread": 0.0038601528976185927,
+   "stated_spread": null,
+   "intervals_with_truth": 0.943,
+   "tests": 1000
   }
  }
 }
