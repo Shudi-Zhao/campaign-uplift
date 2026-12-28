@@ -21,3 +21,6 @@ __pycache__/
 .DS_Store
 .env
 .claude/
+
+# Post drafts stay private until published
+drafts/
