@@ -68,16 +68,27 @@ def test_shuffled_real_data_shows_no_gain(results, outcome):
 # --- Exact answers ----------------------------------------------------------------
 
 def test_policy_gap_by_hand():
-    # Customers 1-4: policy sends A, other sends nothing. Customers 5-6: both send nothing.
-    chosen = ["A", "A", "A", "A", "none", "none"]
-    nothing = ["none"] * 6
-    assigned = ["A", "A", "none", "none", "A", "none"]
-    y = [1, 0, 0, 0, 1, 1]
+    # Customers 1-40: policy sends A, other sends nothing. Customers 41-60: both send nothing.
+    chosen, nothing = ["A"] * 40 + ["none"] * 20, ["none"] * 60
+    assigned = ["A"] * 20 + ["none"] * 20 + ["A", "none"] * 10
+    y = [1, 0] * 10 + [0] * 20 + [1] * 20
     r = evaluate.policy_gap(chosen, nothing, assigned, y)
-    assert r["value"] == pytest.approx(4 / 6 * 0.5)
-    assert r["differ"] == pytest.approx(4 / 6)
-    # Noise: (4/6)^2 x (0.5/2 + 0). Mix: (4/6 x 0.25 - (1/3)^2) / 6.
-    assert r["se"] == pytest.approx(np.sqrt((4 / 6) ** 2 * 0.25 + (4 / 6 * 0.25 - 1 / 9) / 6))
+    assert r["value"] == pytest.approx(2 / 3 * 0.5)
+    assert r["differ"] == pytest.approx(2 / 3)
+    # Noise: (2/3)^2 x (variance 5/19, over 20 customers). Mix: (2/3 x 0.25 - (1/3)^2) / 60.
+    assert r["se"] == pytest.approx(np.sqrt((2 / 3) ** 2 * 5 / 19 / 20 + (2 / 3 * 0.25 - 1 / 9) / 60))
+
+
+def test_tiny_groups_are_skipped_and_counted_but_large_ones_are_an_error():
+    d = simulate.fake_test(10_000, np.random.default_rng(0))
+    chosen, nothing = np.full(10_000, 1), np.zeros(10_000, int)
+    plain = evaluate.policy_gap(chosen, nothing, d["assigned"], d["visit"])
+    chosen[:3] = 2  # three customers get the other email
+    r = evaluate.policy_gap(chosen, nothing, d["assigned"], d["visit"])
+    assert plain["skipped"] == 0 and r["skipped"] == pytest.approx(0.0003)
+    assert r["value"] == pytest.approx(plain["value"], abs=0.0002)
+    with pytest.raises(ValueError):
+        evaluate.policy_gap(["A"] * 100, ["none"] * 100, ["none"] * 100, [0, 1] * 50)
 
 
 def test_email_everyone_equals_the_simple_difference_in_means():

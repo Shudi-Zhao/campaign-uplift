@@ -46,27 +46,41 @@ def policy_value(policy, assigned, y, weights=None) -> dict:
     return _combine(shares, values, variances, len(y))
 
 
+MIN_USEFUL = 5  # customers needed on each side before a small group is scored
+MAX_SKIPPED = 0.005
+
+
 def policy_gap(policy, other, assigned, y, weights=None) -> dict:
     """How much better `policy` is than `other`, per customer, with a 95% interval.
 
     Customers who get the same choice from both add exactly zero, so their noise is left
     out. That makes this tighter than subtracting two separate policy values. To compare
     with sending nothing, let `other` be "no email" for everyone.
+
+    A rare pair of choices may cover only a few customers, too few to score. Those count
+    as no difference, and `skipped` gives their share. Over 0.5% skipped is an error.
     """
     policy, other = np.asarray(policy), np.asarray(other)
     assigned, y = np.asarray(assigned), np.asarray(y, float)
     w = np.ones(len(y)) if weights is None else np.asarray(weights, float)
     differ = policy != other
-    shares, values, variances = [1 - differ.mean()], [0.0], [0.0]
+    shares, values, variances, skipped = [1 - differ.mean()], [0.0], [0.0], 0.0
     for a in np.unique(policy[differ]):
         for b in np.unique(other[differ & (policy == a)]):
             cell = (policy == a) & (other == b)
             got_a, got_b = cell & (assigned == a), cell & (assigned == b)
+            if min(got_a.sum(), got_b.sum()) < MIN_USEFUL:
+                shares[0] += cell.mean()
+                skipped += cell.mean()
+                continue
             mean_a, var_a = _mean_and_variance(y[got_a], w[got_a])
             mean_b, var_b = _mean_and_variance(y[got_b], w[got_b])
             shares.append(cell.mean()), values.append(mean_a - mean_b)
             variances.append(var_a + var_b)
-    return _combine(shares, values, variances, len(y)) | {"differ": float(differ.mean())}
+    if skipped > MAX_SKIPPED:
+        raise ValueError(f"{skipped:.1%} of customers are in groups too small to score.")
+    out = _combine(shares, values, variances, len(y))
+    return out | {"differ": float(differ.mean()), "skipped": float(skipped)}
 
 
 # --- Qini -----------------------------------------------------------------------

@@ -86,7 +86,8 @@ def over_repeats(results: list[dict]) -> dict:
     mean = float(value.mean())
     return {"value": mean, "low": mean - checks.Z95 * se, "high": mean + checks.Z95 * se, "se": se,
             "split_sd": float(value.std(ddof=1)), "split_min": float(value.min()),
-            "split_max": float(value.max()), "differ": float(np.mean([r["differ"] for r in results]))}
+            "split_max": float(value.max()), "differ": float(np.mean([r["differ"] for r in results])),
+            "skipped": float(np.mean([r["skipped"] for r in results]))}
 
 
 def choose_method(gains: dict, gap_to_best) -> tuple[str, str, dict]:
@@ -245,7 +246,9 @@ def as_markdown(r: dict) -> str:
             cells = [rng(next(h for h in r["head_to_head"] if (h["versus"], h["volume"], h["outcome"]) == (other, v, o)), m, f) for v in VOLUMES]
             out.append(f"| {other} | " + " | ".join(cells) + " |")
         out.append("")
-    out += ["At 100%, random pick and likely visitors are the same as sending the men's email to everyone.", "",
+    most = max(g["skipped"] for g in r["gains"] + r["head_to_head"])
+    out += [f"Groups too small to score hold at most {most:.3%} of customers in any comparison and count as no difference.", "",
+            "At 100%, random pick and likely visitors are the same as sending the men's email to everyone.", "",
             "Share given the women's email when everyone gets one: "
             + ", ".join(f"{m} {s:.0%}" for m, s in r["share_given_womens_email_at_100"].items()) + ".", "",
             "## Do predicted lifts match real ones?", "",
