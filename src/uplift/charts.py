@@ -24,32 +24,31 @@ plt.rcParams.update({
 def finish(fig, title, subtitle, name, note=NOTE):
     fig.text(0.02, 0.965, title, fontsize=15, fontweight="bold", va="top")
     fig.text(0.02, 0.895, subtitle, fontsize=11, color=SOFT, va="top")
-    fig.text(0.02, 0.015, note, fontsize=8.5, color=SOFT)
+    fig.text(0.02, 0.015, note, fontsize=8.5, color=SOFT, va="bottom")
     fig.savefig(config.RESULTS_DIR / name, dpi=200, facecolor="white")
     plt.close(fig)
 
 
-def who_responds(r):
+def who_responds(levels, title, name, note=NOTE):
+    """`levels` holds the lift of each email for each kind of customer."""
     kinds = [("men's only", "Men's items only"), ("women's only", "Women's items only"), ("both", "Both")]
     fig, ax = plt.subplots(figsize=(8, 4.8))
     fig.subplots_adjust(left=0.27, right=0.95, top=0.75, bottom=0.17)
     for row, (key, _) in enumerate(kinds):
         for contrast, color, shift in (("men's vs none", BLUE, -0.15), ("women's vs none", ORANGE, 0.15)):
-            q = r["who_responds"]["bought before"][contrast]["levels"][key]
+            q = levels[key][contrast]
             ax.plot([q["low"] * 1000, q["high"] * 1000], [row + shift] * 2, color=color, lw=2, solid_capstyle="round")
             ax.plot(q["diff"] * 1000, row + shift, "o", ms=9, color=color, mec="white", mew=1.5,
                     label=contrast.replace(" vs none", " email").capitalize() if row == 0 else None)
             ax.text(q["high"] * 1000 + 3, row + shift, f"{q['diff'] * 1000:.0f}", va="center", fontsize=10.5)
     ax.axvline(0, color=SOFT, lw=1)
-    levels = r["who_responds"]["bought before"]["men's vs none"]["levels"]
     labels = [f"{label}\n{levels[key]['customers']:,} customers" for key, label in kinds]
     ax.set_yticks(range(3), labels, color=INK)
-    ax.set_ylim(2.5, -0.5), ax.set_xlim(-10, 170)
+    ax.set_ylim(2.5, -0.5), ax.set_xlim(-10, 200)
     ax.grid(axis="x", color=GRID)
     ax.set_xlabel("Extra visits per 1,000 customers, compared with no email")
     fig.legend(*ax.get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.26, 0.85), ncols=2, frameon=False)
-    finish(fig, "The men's email worked for every group. The women's did not.",
-           "Extra visits from each email, by what the customer bought before", "phase3-who-responds.png")
+    finish(fig, title, "Extra visits from each email, by what the customer bought before", name, note)
 
 
 def gain_by_volume(r):
@@ -89,9 +88,65 @@ def predicted_and_real(r):
            "Predicted and real extra visits, compared with no email", "phase3-predicted-and-real.png")
 
 
+FINAL_NOTE = "Hillstrom email test, 2008. 32,001 held-back customers, scored once. Lines show 95% intervals."
+
+
+def final_result(phase3, final):
+    """The chosen uplift model against the men's email for everyone, in both halves."""
+    practice = next(h for h in phase3["head_to_head"] if h["versus"] == "random pick, men's"
+                    and h["volume"] == 1.0 and h["outcome"] == "visit")
+    rows = [("Practice\n(development customers)", practice, GRAY), ("Final test\n(held-back customers)", final["main"]["visit"], BLUE)]
+    fig, ax = plt.subplots(figsize=(8, 3.9))
+    fig.subplots_adjust(left=0.27, right=0.95, top=0.72, bottom=0.24)
+    for i, (_, g, color) in enumerate(rows):
+        ax.plot([g["low"] * 1000, g["high"] * 1000], [i, i], color=color, lw=3, solid_capstyle="round")
+        ax.plot(g["value"] * 1000, i, "o", ms=11, color=color, mec="white", mew=1.5)
+        ax.text(g["value"] * 1000, i - 0.2, f"{g['value'] * 1000:+.1f}".replace("-", "\u2212"), ha="center", va="bottom", fontsize=11)
+    ax.axvline(0, color=SOFT, lw=1)
+    ax.set_yticks([0, 1], [r[0] for r in rows], color=INK)
+    ax.set_ylim(1.5, -0.6), ax.set_xlim(-12, 12), ax.grid(axis="x", color=GRID)
+    ax.set_xlabel("Extra visits per 1,000 customers")
+    ax.text(-11.8, -0.62, "Men's email to all is better", color=SOFT, fontsize=10, va="bottom")
+    ax.text(11.8, -0.62, "Uplift model is better", color=SOFT, fontsize=10, ha="right", va="bottom")
+    finish(fig, "The final test could not tell the two apart", "Uplift model compared with sending everyone the men's email",
+           "final-test-main.png", "Hillstrom email test, 2008. The final test used 32,001 customers, scored once. Lines show 95% intervals.")
+
+
+def sample_size(scale):
+    """Share of extra visits captured as the training data grows. The marks span all repeats."""
+    lines = [("likely visitors, LightGBM", "Likely visitors model", ORANGE, "s"), ("two-model, logistic", "Uplift: two-model, logistic", BLUE, "o"),
+             ("X-learner, LightGBM", "Uplift: X-learner, LightGBM", AQUA, "D")]
+    fig, axes = plt.subplots(1, 2, figsize=(9, 5.2), sharey=True)
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.70, bottom=0.21, wspace=0.08)
+    for ax, volume, title in zip(axes, (0.3, 0.1), ("Show the ad to 30% (main test)", "Show the ad to 10%")):
+        for i, (method, label, color, marker) in enumerate(lines):
+            g = sorted((r for r in scale["summary"] if (r["weighting"], r["volume"], r["method"], r["versus"])
+                        == ("weighted", volume, method, "nobody")), key=lambda r: r["size"])
+            x = [r["size"] * 1.07 ** (i - 1) for r in g]
+            ax.vlines(x, [r["worst_repeat"] * 100 for r in g], [r["best_repeat"] * 100 for r in g], color=color, lw=1.5)
+            ax.plot(x, [r["captured"] * 100 for r in g], color=color, lw=2, marker=marker, ms=7, mec="white", mew=1, label=label)
+        ax.set_xscale("log"), ax.minorticks_off()
+        ax.set_xticks([1e4, 3e4, 1e5, 3e5, 1e6, 3e6], ["10K", "30K", "100K", "300K", "1M", "3M"])
+        ax.set_title(title, fontsize=12, loc="left"), ax.grid(axis="y", color=GRID), ax.set_ylim(0, 100)
+    axes[0].set_ylabel("Share of all extra visits captured, %")
+    fig.supxlabel("People in the training data", fontsize=11, color=SOFT, y=0.09)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.07, 0.86), ncols=3, frameon=False, fontsize=10)
+    finish(fig, "Uplift models needed a lot of data, and paid off only for small groups", "Average result by training size. Vertical lines show the best and worst repeat.",
+           "scale-sample-size.png", "Data: Criteo uplift v2.1 (Diemert and others, 2018), CC BY-NC-SA 4.0. Sampling was changed by Criteo, "
+           "so this does not show how well the ads worked.\nScored on 4 million test rows. Error from the test rows is not drawn.")
+
+
 def main():
-    r = json.loads((config.RESULTS_DIR / "phase3.json").read_text())
-    who_responds(r), gain_by_volume(r), predicted_and_real(r)
+    read = lambda name: json.loads((config.RESULTS_DIR / f"{name}.json").read_text())
+    phase3, final = read("phase3"), read("final-test")
+    by_contrast = phase3["who_responds"]["bought before"]
+    levels = {k: {c: by_contrast[c]["levels"][k] for c in by_contrast} | {"customers": by_contrast["men's vs none"]["levels"][k]["customers"]}
+              for k in ("men's only", "women's only", "both")}
+    who_responds(levels, "The men's email worked for every group", "phase3-who-responds.png")
+    gain_by_volume(phase3), predicted_and_real(phase3)
+    final_result(phase3, final)
+    who_responds(final["lift_by_kind"], "The men's email worked for every group", "final-test-who-responds.png", FINAL_NOTE)
+    sample_size(read("scale"))
 
 
 if __name__ == "__main__":

@@ -12,6 +12,10 @@ FIXED BEFORE ANY RESULT WAS SEEN:
     both the luck of the training sample and the luck of the test rows.
   * Model settings are the same at every size.
 
+ADDED AFTER SEEING THE FIRST RESULTS, as checks on them:
+  * The 10% comparison without weights. At first only 30% had this check.
+  * A few runs with larger trees, in case small trees held the uplift models back.
+
 Criteo changed the sampling, so results are shown as the share of all extra visits
 that a policy captures. They say nothing about how well the ads really worked.
 """
@@ -37,6 +41,8 @@ RIVAL = {
     "two-model, LightGBM": "likely visitors, LightGBM",
     "X-learner, LightGBM": "likely visitors, LightGBM",
 }
+LARGER_TREES = {"n_estimators": 300, "num_leaves": 31}
+LARGER_TREE_RUNS = {1_000_000: 5}
 PROPENSITY_ROWS = 2_000_000
 FOLDER = config.WORK_DIR / "criteo_arrays"
 
@@ -121,7 +127,7 @@ def score_policies(scores: dict, t, y, w, seed) -> list[dict]:
         pairs = [(name, None) for name in pick] + list(RIVAL.items())
         for name, rival in pairs:
             for weighting, weights in (("weighted", w), ("unweighted", None)):
-                if weighting == "unweighted" and v != MAIN_VOLUME:
+                if weighting == "unweighted" and v > MAIN_VOLUME:
                     continue
                 g = evaluate.policy_gap(pick[name], pick[rival] if rival else nobody, t, y, weights)
                 rows.append({"volume": v, "method": name, "versus": rival or "nobody", "weighting": weighting,
@@ -188,10 +194,18 @@ def as_markdown(r: dict) -> str:
                 "| Training rows | Repeats | " + " | ".join(gaps.method.unique()) + " |", "|---|---|" + "---|" * gaps.method.nunique()]
         out += [f"| {size(n)} | {g.repeats.iloc[0]} | " + " | ".join(pct(x) for x in g.itertuples()) + " |" for n, g in gaps.groupby("size")]
         out.append("")
-    raw = s[(s.weighting == "unweighted") & (s.versus != "nobody")]
-    out += ["## Does the weighting matter?", "", f"Same comparison at {MAIN_VOLUME:.0%}, without weights for the chance of treatment:", "",
-            "| Training rows | " + " | ".join(raw.method.unique()) + " |", "|---|" + "---|" * raw.method.nunique()]
-    out += [f"| {size(n)} | " + " | ".join(pct(x) for x in g.itertuples()) + " |" for n, g in raw.groupby("size")]
+    out += ["## Checks added after seeing the first results", ""]
+    for v in (0.1, MAIN_VOLUME):
+        raw = s[(s.weighting == "unweighted") & (s.versus != "nobody") & (s.volume == v)]
+        out += [f"**Without weights for the chance of treatment, top {v:.0%}:**", "",
+                "| Training rows | " + " | ".join(raw.method.unique()) + " |", "|---|" + "---|" * raw.method.nunique()]
+        out += [f"| {size(n)} | " + " | ".join(pct(x) for x in g.itertuples()) + " |" for n, g in raw.groupby("size")]
+        out.append("")
+    big = pd.DataFrame(r["larger_trees"])
+    big = big[(big.weighting == "weighted") & (big.versus != "nobody") & big.method.str.contains("LightGBM")]
+    out += [f"**Larger trees ({LARGER_TREES['n_estimators']} trees of {LARGER_TREES['num_leaves']} leaves), {size(big['size'].iloc[0])} training rows, "
+            f"{big.repeats.iloc[0]} repeats:**", "", "| Treated | " + " | ".join(big.method.unique()) + " |", "|---|" + "---|" * big.method.nunique()]
+    out += [f"| {v:.0%} | " + " | ".join(pct(x) for x in g.itertuples()) + " |" for v, g in big.groupby("volume")]
     return "\n".join(out) + "\n"
 
 
@@ -203,9 +217,11 @@ def main() -> None:
     runs = run_study(SIZES)
     runs.to_csv(config.WORK_DIR / "scale_runs.csv", index=False)
     summary = summarize(runs, treat_all["value"])
+    larger = summarize(run_study(LARGER_TREE_RUNS, LARGER_TREES), treat_all["value"])
     r = {"made_on": f"{dt.date.today()}", "code_version": data.code_version(), "test_rows": len(t),
          "seeds": {"samples": config.SEED_CV, "ties": config.SEED_POLICY, "test_rows": config.SEED_CRITEO_SPLIT},
-         "treat_all_gap_in_this_file": treat_all, "summary": json.loads(summary.to_json(orient="records"))}
+         "treat_all_gap_in_this_file": treat_all, "summary": json.loads(summary.to_json(orient="records")),
+         "larger_trees": json.loads(larger.to_json(orient="records"))}
     (config.RESULTS_DIR / "scale.json").write_text(json.dumps(r, indent=1) + "\n")
     (config.RESULTS_DIR / "scale.md").write_text(as_markdown(r))
     print(as_markdown(r))
