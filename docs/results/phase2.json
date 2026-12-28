@@ -1,0 +1,189 @@
+{
+ "made_on": "2026-12-27",
+ "code_version": "f3ce90c-edited",
+ "policy": {
+  "match vs nothing, visit": {
+   "truth": 0.09999999999999998,
+   "average_estimate": 0.09988830765106585,
+   "error_of_average": 0.0001109268676455896,
+   "real_spread": 0.004960800331733208,
+   "stated_spread": 0.004893774473044704,
+   "intervals_with_truth": 0.942,
+   "tests": 2000
+  },
+  "match vs nothing, conversion": {
+   "truth": 0.005999999999999999,
+   "average_estimate": 0.00601455967339016,
+   "error_of_average": 2.9535657101798078e-05,
+   "real_spread": 0.0013208747407948986,
+   "stated_spread": 0.001309193479272333,
+   "intervals_with_truth": 0.9505,
+   "tests": 2000
+  },
+  "match vs nothing, spend": {
+   "truth": 0.6896674116109479,
+   "average_estimate": 0.6883343638234172,
+   "error_of_average": 0.0046866214918363765,
+   "real_spread": 0.2095920848111523,
+   "stated_spread": 0.21073737642461213,
+   "intervals_with_truth": 0.953,
+   "tests": 2000
+  },
+  "match vs men's to all, visit": {
+   "truth": 0.026999999999999996,
+   "average_estimate": 0.02696222135882231,
+   "error_of_average": 7.657777325481034e-05,
+   "real_spread": 0.0034246621312664254,
+   "stated_spread": 0.0033611237637180603,
+   "intervals_with_truth": 0.94,
+   "tests": 2000
+  },
+  "match vs men's to all, conversion": {
+   "truth": 0.00162,
+   "average_estimate": 0.0016240828791074691,
+   "error_of_average": 2.030185308265068e-05,
+   "real_spread": 0.0009079264712404116,
+   "stated_spread": 0.0008954575678072745,
+   "intervals_with_truth": 0.9425,
+   "tests": 2000
+  },
+  "match vs men's to all, spend": {
+   "truth": 0.186210201134956,
+   "average_estimate": 0.18930717649096346,
+   "error_of_average": 0.003224438606498906,
+   "real_spread": 0.14420127826812498,
+   "stated_spread": 0.14296800286892195,
+   "intervals_with_truth": 0.9545,
+   "tests": 2000
+  },
+  "value of match, visit": {
+   "truth": 0.204,
+   "average_estimate": 0.20391556525578616,
+   "error_of_average": 8.968059305378008e-05,
+   "real_spread": 0.0040106380466149545,
+   "stated_spread": 0.0039008089040950544,
+   "intervals_with_truth": 0.944,
+   "tests": 2000
+  },
+  "value of match, conversion": {
+   "truth": 0.01224,
+   "average_estimate": 0.012252674724447424,
+   "error_of_average": 2.4338737151057666e-05,
+   "real_spread": 0.0010884614151252902,
+   "stated_spread": 0.0010644245485392425,
+   "intervals_with_truth": 0.9455,
+   "tests": 2000
+  },
+  "value of match, spend": {
+   "truth": 1.406921519686334,
+   "average_estimate": 1.4045962849071445,
+   "error_of_average": 0.0038628482015309403,
+   "real_spread": 0.1727518233077198,
+   "stated_spread": 0.17087290628511648,
+   "intervals_with_truth": 0.9445,
+   "tests": 2000
+  }
+ },
+ "zero": {
+  "two random picks of 30%": {
+   "truth": 0.0,
+   "average_estimate": -0.00018583825944002179,
+   "error_of_average": 7.020904576556598e-05,
+   "real_spread": 0.003139843979343986,
+   "stated_spread": 0.003077355203842747,
+   "intervals_with_truth": 0.9475,
+   "tests": 2000
+  },
+  "match vs nothing, shuffled labels": {
+   "truth": 0.0,
+   "average_estimate": 0.00013317573554676648,
+   "error_of_average": 0.0001102285922034592,
+   "real_spread": 0.004929572504620763,
+   "stated_spread": 0.004833322946377374,
+   "intervals_with_truth": 0.945,
+   "tests": 2000
+  }
+ },
+ "unequal": {
+  "treat all, no weights": {
+   "truth": 0.019,
+   "average_estimate": 0.05525844914736413,
+   "error_of_average": 0.00010322988116415999,
+   "real_spread": 0.0046165806318457375,
+   "stated_spread": 0.004524279869293792,
+   "intervals_with_truth": 0.0,
+   "tests": 2000
+  },
+  "treat all, with weights": {
+   "truth": 0.019,
+   "average_estimate": 0.019098256688399727,
+   "error_of_average": 0.00013945925844046267,
+   "real_spread": 0.006236807639291717,
+   "stated_spread": 0.00613491441493587,
+   "intervals_with_truth": 0.947,
+   "tests": 2000
+  }
+ },
+ "qini_best": {
+  "Qini, best": {
+   "truth": 0.016666666666666666,
+   "average_estimate": 0.016785739411018276,
+   "error_of_average": 8.899992858679088e-05,
+   "real_spread": 0.002814424859265899,
+   "stated_spread": null,
+   "intervals_with_truth": 0.952,
+   "tests": 1000
+  }
+ },
+ "qini_random": {
+  "Qini, random": {
+   "truth": 0.0,
+   "average_estimate": -3.624396445367575e-05,
+   "error_of_average": 9.302102298857299e-05,
+   "real_spread": 0.002941583029227736,
+   "stated_spread": null,
+   "intervals_with_truth": 0.942,
+   "tests": 1000
+  }
+ },
+ "qini_shuffled": {
+  "Qini, shuffled labels": {
+   "truth": 0.0,
+   "average_estimate": 4.769779710423274e-05,
+   "error_of_average": 9.15370699706231e-05,
+   "real_spread": 0.0028946563144537124,
+   "stated_spread": null,
+   "intervals_with_truth": 0.944,
+   "tests": 1000
+  }
+ },
+ "real_shuffled": {
+  "real data, shuffled labels, visit": {
+   "truth": 0.0,
+   "average_estimate": -0.00018076676100103824,
+   "error_of_average": 0.00010825078195836407,
+   "real_spread": 0.004841122141528198,
+   "stated_spread": 0.004816759019696269,
+   "intervals_with_truth": 0.95,
+   "tests": 2000
+  },
+  "real data, shuffled labels, conversion": {
+   "truth": 0.0,
+   "average_estimate": 4.493807714310965e-06,
+   "error_of_average": 2.815460521765168e-05,
+   "real_spread": 0.0012591122229267883,
+   "stated_spread": 0.0013119978161874786,
+   "intervals_with_truth": 0.9575,
+   "tests": 2000
+  },
+  "real data, shuffled labels, spend": {
+   "truth": 0.0,
+   "average_estimate": -0.0017824829434552182,
+   "error_of_average": 0.004689510378808668,
+   "real_spread": 0.2097212797641394,
+   "stated_spread": 0.21508822226963362,
+   "intervals_with_truth": 0.9545,
+   "tests": 2000
+  }
+ }
+}

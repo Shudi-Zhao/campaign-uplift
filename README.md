@@ -2,7 +2,7 @@
 
 Most marketing models predict who will buy. Some of those people would have bought anyway. This project asks a different question: whose behavior does an email change, which email should they get, and is targeting worth it at all?
 
-**Status:** phase 1 of 6. The data is checked and the held-back customers are set aside. No targeting model has been built yet.
+**Status:** phase 2 of 6. The data is checked, the held-back customers are set aside, and the measuring tools are tested. No targeting model has been built yet.
 
 ## Run it
 
@@ -12,10 +12,11 @@ Needs macOS or Linux with Python 3.13. Raw data goes to `UPLIFT_LOCAL_DIR`, outs
 make setup    # environment
 make data     # download both files and check them
 make phase1   # data checks, average effects, split
+make phase2   # test the measuring tools on data with known answers
 make test
 ```
 
-Results: [docs/results/phase1.md](docs/results/phase1.md). Reasoning: [docs/explain.md](docs/explain.md).
+Results: [phase 1](docs/results/phase1.md), [phase 2](docs/results/phase2.md). Reasoning: [docs/explain.md](docs/explain.md).
 
 ## Data
 

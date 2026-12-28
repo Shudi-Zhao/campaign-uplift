@@ -11,3 +11,4 @@ econml==0.17.1
 matplotlib==3.11.2
 pyarrow==27.0.0
 pytest==9.2.0
+scikit-uplift==0.8.0  # only to check our Qini against theirs

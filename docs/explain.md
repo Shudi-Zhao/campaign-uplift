@@ -55,3 +55,36 @@ Cross-validation on everything would give tighter intervals, and I use it inside
 
 **3. The Criteo data is called randomized, but you can partly predict who was treated. Doesn't that break it?**
 It weakens it. The features guess treatment with an AUC of about 0.51, where 0.50 is pure chance. That sounds tiny, but with 14 million rows it is far beyond luck, and it matters: the gap in visits falls from 10.5 to 8.9 per 1,000 after comparing rows with a similar chance of treatment. A likely reason is that the file joins several tests with different treated shares and different kinds of users. I cannot confirm that, because the file has no test label. So phase 4 will adjust for the chance of treatment. That only fixes differences the 12 features can see, which is one more reason to use Criteo only to compare methods.
+
+## Phase 2: prove the measuring tools work
+
+### What was done and why
+
+A mistake in the scoring code would make every later result wrong, and nothing in real data would reveal it, because the true answer is never known. So the tools were tested first on artificial customers whose true answers are known.
+
+**How a policy is scored.** Say a policy picks the men's email for some customers. One third of them happened to get it in the real test, and another third got nothing. Both thirds were picked at random, so the difference between them is a fair estimate of what the policy adds for those customers. Do this for each choice the policy makes, then add the parts up by their share of customers.
+
+**How two policies are compared.** Customers who get the same choice from both policies add exactly zero, so they are left out of the noise. This gives a tighter interval than scoring each policy alone and subtracting.
+
+**What Qini adds.** It scores a ranking, not a policy. Email the top 10%, 20% and so on, and draw the extra results. Random picks give a straight line. Qini is the area between the curve and that line.
+
+**What was checked**
+
+- The estimates average out to the known truth, for visits, purchases and spend.
+- 95% intervals contain the truth about 95% of the time, at the same size as the held-back set.
+- Random picks and shuffled labels show about zero gain. The shuffle was also done on the real development data, which has the real uneven spend.
+- The Qini curve matches the `scikit-uplift` library point by point on the same input, including tied scores.
+- The error the formula forecast in phase 1, used to choose the split, matches the simulated error.
+
+**How our Qini differs from the library.** The curve is the same. The library divides the area by the area of a perfect ranking, so its number has no unit. Ours stays in extra results per customer. Multiplying ours by the customer and treated counts, then dividing by the perfect area, gives the library's number exactly.
+
+### Three hard questions
+
+**1. You wrote both the tools and the artificial data. Could the same mistake be in both?**
+It could, so there are three checks that do not depend on my artificial data. Small cases are worked out by hand. The Qini is compared with a library written by others. And shuffling the labels in the real data must give zero, whatever the data looks like. I also broke the tools on purpose in three ways, and the tests failed each time.
+
+**2. What do your intervals leave out?**
+They treat the policy as fixed. They cover the luck of which customers were in the test, not how the model might change with other training data. That is right for the held-back test, where one finished policy is scored. In phase 3, repeated random splits will show how much the model itself moves. The intervals also say nothing about other retailers or other years.
+
+**3. Why not use the library, and why not rely on Qini alone?**
+I want to be able to explain every line, and the library gives no intervals and handles only one email against none. My real question has two emails and a comparison between policies at a fixed number of emails. Qini averages over every possible volume, including ones nobody would choose. Policy value answers the actual decision, so it is the main measure and Qini supports it.

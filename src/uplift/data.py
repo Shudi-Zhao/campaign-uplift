@@ -138,18 +138,24 @@ def load_hillstrom_dev() -> pd.DataFrame:
     return pd.read_parquet(config.WORK_DIR / "hillstrom_dev.parquet")
 
 
+def git(*args: str) -> str:
+    return subprocess.run(
+        ["git", *args], cwd=config.REPO_DIR, capture_output=True, text=True, check=True
+    ).stdout.strip()
+
+
+def code_version() -> str:
+    """The current commit, marked if the code has changes that are not committed."""
+    edited = git("status", "--porcelain", "--", "src")
+    return git("rev-parse", "--short", "HEAD") + ("-edited" if edited else "")
+
+
 def committed_plan_version() -> str | None:
     """The commit holding the analysis plan, or None if it is missing or has edits."""
-
-    def git(*args: str) -> str:
-        return subprocess.run(
-            ["git", *args, "--", str(ANALYSIS_PLAN)],
-            cwd=config.REPO_DIR, capture_output=True, text=True, check=True,
-        ).stdout.strip()
-
-    if not ANALYSIS_PLAN.exists() or git("status", "--porcelain"):
+    plan = str(ANALYSIS_PLAN)
+    if not ANALYSIS_PLAN.exists() or git("status", "--porcelain", "--", plan):
         return None
-    return git("log", "-1", "--format=%H") or None
+    return git("log", "-1", "--format=%H", "--", plan) or None
 
 
 def open_held_back(reason: str) -> pd.DataFrame:

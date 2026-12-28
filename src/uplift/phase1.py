@@ -5,7 +5,6 @@ Run with `make phase1`. Writes docs/results/phase1.json and phase1.md.
 
 import datetime as dt
 import json
-import subprocess
 from concurrent.futures import ProcessPoolExecutor
 
 import lightgbm as lgb
@@ -171,10 +170,6 @@ def criteo_report() -> dict:
     }
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=config.REPO_DIR, capture_output=True, text=True).stdout.strip()
-
-
 def as_markdown(r: dict) -> str:
     h, c = r["hillstrom"], r["criteo"]
     unit = {"visit": ("extra visits per 1,000", 1000, ".1f"),
@@ -249,8 +244,7 @@ def main() -> None:
     with ProcessPoolExecutor(2) as pool:
         jobs = {"hillstrom": pool.submit(hillstrom_report), "criteo": pool.submit(criteo_report)}
         report = {name: job.result() for name, job in jobs.items()}
-    version = git("rev-parse", "--short", "HEAD") + ("-edited" if git("status", "--porcelain", "src") else "")
-    report = {"made_on": f"{dt.date.today()}", "code_version": version, **report}
+    report = {"made_on": f"{dt.date.today()}", "code_version": data.code_version(), **report}
     config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (config.RESULTS_DIR / "phase1.json").write_text(json.dumps(report, indent=1, default=float) + "\n")
     (config.RESULTS_DIR / "phase1.md").write_text(as_markdown(report))

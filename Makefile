@@ -3,7 +3,7 @@ UPLIFT_LOCAL_DIR ?= $(HOME)/data_projects/campaign-uplift-local
 export UPLIFT_LOCAL_DIR
 PY := $(UPLIFT_LOCAL_DIR)/venv/bin/python
 
-.PHONY: setup data phase1 test
+.PHONY: setup data phase1 phase2 test
 
 setup:
 	/opt/homebrew/bin/python3.13 -m venv $(UPLIFT_LOCAL_DIR)/venv
@@ -15,6 +15,9 @@ data:
 
 phase1: data
 	$(PY) -I -m uplift.phase1
+
+phase2:
+	$(PY) -I -m uplift.simulate
 
 test:
 	$(PY) -I -m pytest -q
