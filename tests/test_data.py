@@ -7,6 +7,7 @@ from uplift import config, data
 needs_hillstrom = pytest.mark.skipif(
     not data.FILES["hillstrom"]["path"].exists(), reason="run `make data` first"
 )
+needs_split = pytest.mark.skipif(not data.has_hillstrom_dev(), reason="run `make phase1` first")
 
 
 def test_split_is_repeatable_even_and_complete():
@@ -54,7 +55,7 @@ def test_group_table_matches_the_plan():
     }
 
 
-@needs_hillstrom
+@needs_split
 def test_development_file_has_no_held_back_customers():
     raw = data.load_hillstrom_raw()
     held = data.held_back_customers(raw["segment"], data.HELD_BACK_SHARE, config.SEED_HILLSTROM_SPLIT)

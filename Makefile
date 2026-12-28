@@ -1,12 +1,14 @@
 # Raw data and the environment live outside the repo. Override with UPLIFT_LOCAL_DIR.
 UPLIFT_LOCAL_DIR ?= $(HOME)/data_projects/campaign-uplift-local
 export UPLIFT_LOCAL_DIR
+# Python used to build the environment. Override with PYTHON=/path/to/python3.13.
+PYTHON ?= python3.13
 PY := $(UPLIFT_LOCAL_DIR)/venv/bin/python
 
 .PHONY: setup data phase1 phase2 phase3 final-test scale phase4 charts test
 
 setup:
-	/opt/homebrew/bin/python3.13 -m venv $(UPLIFT_LOCAL_DIR)/venv
+	$(PYTHON) -m venv $(UPLIFT_LOCAL_DIR)/venv
 	$(PY) -m pip install -r requirements-lock.txt
 	$(PY) -m pip install -e .
 

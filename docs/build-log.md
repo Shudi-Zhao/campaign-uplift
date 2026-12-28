@@ -83,4 +83,10 @@
 - Repeats at 1 and 3 million rows overlap, because they are drawn from the same 10 million. Their spread is a little too small.
 - Weights fix only differences that the 12 features can see.
 
-**Before publishing.** The Criteo license is non-commercial and share-alike. Check what that means for showing its chart on a personal site.
+**Publishing.** The Criteo license is non-commercial and share-alike, so its chart and results are shared under the same license, with credit.
+
+## 2026-12-28, published
+
+- Tests failed on a fresh copy, because one simulation read a file that only exists after `make phase1`. Tests that need real customers are now skipped until then.
+- `make setup` used a fixed path to Python. It now uses `python3.13` from the path.
+- No result changed.

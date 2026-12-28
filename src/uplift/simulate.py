@@ -144,15 +144,18 @@ def shuffled_real_data(tests: int = 2000, seed: int = 5) -> dict:
 QINI_PARTS = 4  # each Qini check is split so that all processor cores stay busy
 
 
-def run_all() -> dict:
+def run_all(real_data: bool = True) -> dict:
+    """The check on shuffled real customers needs the file made by `make phase1`."""
     with ProcessPoolExecutor(8) as pool:
         qini = {
             r: [pool.submit(qini_tests, r, part) for part in range(QINI_PARTS)] for r in QINI_TRUTH
         }
         jobs = {
             "policy": pool.submit(policy_coverage), "zero": pool.submit(random_and_shuffled),
-            "unequal": pool.submit(unequal_chance), "real_shuffled": pool.submit(shuffled_real_data),
+            "unequal": pool.submit(unequal_chance),
         }
+        if real_data:
+            jobs["real_shuffled"] = pool.submit(shuffled_real_data)
         out = {name: job.result() for name, job in jobs.items()}
         out["qini"] = {
             f"Qini, {r}": summary(QINI_TRUTH[r], [x for part in parts for x in part.result()])

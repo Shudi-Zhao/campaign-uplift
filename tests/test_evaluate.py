@@ -8,7 +8,7 @@ from uplift import checks, data, evaluate, policy, simulate
 
 @pytest.fixture(scope="module")
 def results():
-    return simulate.run_all()
+    return simulate.run_all(real_data=data.has_hillstrom_dev())
 
 
 def assert_estimates_are_right(r):
@@ -57,7 +57,7 @@ def test_qini_is_zero_for_random_scores_and_shuffled_labels(results, name):
     assert r["intervals_with_truth"] == pytest.approx(0.95, abs=0.025)
 
 
-@pytest.mark.skipif(not data.FILES["hillstrom"]["path"].exists(), reason="run `make data` first")
+@pytest.mark.skipif(not data.has_hillstrom_dev(), reason="run `make phase1` first")
 @pytest.mark.parametrize("outcome", ["visit", "conversion", "spend"])
 def test_shuffled_real_data_shows_no_gain(results, outcome):
     r = results["real_shuffled"][f"real data, shuffled labels, {outcome}"]

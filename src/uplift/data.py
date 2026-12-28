@@ -145,6 +145,11 @@ def write_hillstrom_split() -> dict:
     }
 
 
+def has_hillstrom_dev() -> bool:
+    """True once `make phase1` has split the customers."""
+    return (config.WORK_DIR / "hillstrom_dev.parquet").exists()
+
+
 def load_hillstrom_dev() -> pd.DataFrame:
     """The customers that may be used to build and choose methods."""
     return pd.read_parquet(config.WORK_DIR / "hillstrom_dev.parquet")

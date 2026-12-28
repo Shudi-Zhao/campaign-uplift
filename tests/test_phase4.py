@@ -5,7 +5,7 @@ import pytest
 from uplift import data, final_test, scale
 
 
-@pytest.mark.skipif(not data.FILES["hillstrom"]["path"].exists(), reason="run `make data` first")
+@pytest.mark.skipif(not data.has_hillstrom_dev(), reason="run `make phase1` first")
 def test_final_test_runs_on_a_split_of_development_data():
     """A rehearsal. The held-back file is not touched."""
     dev = data.load_hillstrom_dev()

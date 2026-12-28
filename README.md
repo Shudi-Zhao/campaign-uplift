@@ -2,7 +2,7 @@
 
 Most marketing models predict who will buy. Some of those people would have bought anyway. This project asks a different question: whose behavior does an email change, which email should they get, and is targeting worth it at all?
 
-**Status:** phase 4 of 6. The analysis is finished. Nothing is published yet.
+The short version is in the article: [Two emails, 64,000 customers, and a model I decided not to recommend](https://shudizhao.com/posts/email-uplift.html).
 
 ## What it found
 
@@ -20,7 +20,7 @@ Most marketing models predict who will buy. Some of those people would have boug
 
 ## Run it
 
-Needs macOS or Linux with Python 3.13. Raw data goes to `UPLIFT_LOCAL_DIR`, outside this repo.
+Needs macOS or Linux with Python 3.13. Raw data goes to `UPLIFT_LOCAL_DIR`, outside this repo. The ad data is a 311 MB download.
 
 ```
 make setup    # environment
@@ -31,14 +31,18 @@ make phase3   # compare targeting methods, development customers only (about 90 
 make final-test REASON="reproduce the result"   # opens the held-back customers and logs it
 make scale    # sample-size study, about 15 minutes
 make charts
-make test
+make test     # about a minute
 ```
 
-Results: [phase 1](docs/results/phase1.md), [phase 2](docs/results/phase2.md), [phase 3](docs/results/phase3.md), [final test](docs/results/final-test.md), [sample-size study](docs/results/scale.md). Plan for the final test: [docs/analysis-plan.md](docs/analysis-plan.md). Reasoning: [docs/explain.md](docs/explain.md).
+Tests that need real customers are skipped until `make phase1` has run.
+
+Results: [phase 1](docs/results/phase1.md), [phase 2](docs/results/phase2.md), [phase 3](docs/results/phase3.md), [final test](docs/results/final-test.md), [sample-size study](docs/results/scale.md). Plan for the final test: [docs/analysis-plan.md](docs/analysis-plan.md). Reasoning: [docs/explain.md](docs/explain.md). What changed along the way: [docs/build-log.md](docs/build-log.md).
 
 ## Data
 
 Neither file is stored here. `make data` fetches them from the source.
 
 - **Hillstrom email test**, by Kevin Hillstrom, [MineThatData](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html). 64,000 past customers of one retailer, 2008. It tests emails, not discounts.
-- **Criteo uplift v2.1**, from [Criteo](https://huggingface.co/datasets/criteo/criteo-uplift), described in Diemert and others, 2018. License CC BY-NC-SA 4.0, non-commercial use. Criteo changed the sampling, so the file cannot show how well the ads really worked. It is used here only to compare methods.
+- **Criteo uplift v2.1**, from [Criteo](https://huggingface.co/datasets/criteo/criteo-uplift), described in Diemert and others, 2018. License CC BY-NC-SA 4.0, non-commercial use. Criteo changed the sampling, so the file cannot show how well the ads really worked. It is used here only to compare methods. The sample-size results and chart made from it are shared under the same license.
+
+Built with Claude Code.
