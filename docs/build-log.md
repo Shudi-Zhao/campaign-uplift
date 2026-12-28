@@ -39,3 +39,25 @@
 - Added `scikit-uplift` 0.8.0, used only in the tests as an outside check.
 - Weights are optional, and only for Criteo. Hillstrom does not need them because everyone had the same chance of each email.
 - Moved the code version helper from `phase1.py` to `data.py`, since both reports use it.
+
+## 2026-12-27, phase 3
+
+**Built.** `models.py` has five uplift methods and two versions of the likely visitors model. `policy.py` turns scores into choices. `phase3.py` compares them on development customers. `charts.py` draws three charts. The held-back customers were not opened.
+
+**Order of work.** The methods and the rule for choosing one were committed (`2526b9f`) before any real comparison ran. The first run stopped with an error and showed no results. After the fix (`421f936`) the comparison ran once.
+
+**What went wrong**
+
+- **A tool from phase 2 could not handle rare choices.** When two policies differ in an unusual way for only a few customers, sometimes none of them had received one of the two emails, and scoring stopped. Such groups now count as no difference, their share is reported, and more than 0.5% is an error. The largest share here was 0.021% of customers, too small to matter.
+- **A test of the models was too strict.** It asked for accurate lift for each person, and LightGBM missed the cutoff. The cutoff was a guess. The test now checks what should be true: the average lift for each kind of customer, and the right email for each. The miss is useful in itself, because it shows how noisy predictions for one person are.
+
+**Surprises**
+
+- The best email for women's only buyers is a tie. I expected a clear win for the women's email.
+- Sending the men's email to random customers did about as well as the uplift models at 30% and 50%.
+- The choice of method was a near tie. The chosen method was 1.45 visits per 1,000 behind the highest, and the limit was 1.51. The analysis plan says so.
+
+**Decisions**
+
+- The main comparison uses 100% volume, because email is cheap and the men's email for everyone is the baseline to beat. The uplift model looked best at 10%, so choosing 10% as the main test would have been picking the flattering result.
+- The simple rule sends to the most recent customers first when not everyone is emailed. The original plan did not say how to pick them, and recency is a common choice.

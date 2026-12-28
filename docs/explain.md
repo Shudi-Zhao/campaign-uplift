@@ -88,3 +88,32 @@ They treat the policy as fixed. They cover the luck of which customers were in t
 
 **3. Why not use the library, and why not rely on Qini alone?**
 I want to be able to explain every line, and the library gives no intervals and handles only one email against none. My real question has two emails and a comparison between policies at a fixed number of emails. Qini averages over every possible volume, including ones nobody would choose. Policy value answers the actual decision, so it is the main measure and Qini supports it.
+
+## Phase 3: targeting methods, development customers only
+
+### What was done and why
+
+1. **Compared seven policies**, from sending nothing to choosing an email for each person with an uplift model. Policies that pick people are compared at the same number of emails, so none wins just by sending more.
+2. **Tried five uplift methods.** The two-model learner fits one visit model per group and subtracts. The X-learner first estimates each customer's own lift, then learns that lift. Each was tried in a simple version and with LightGBM. The `econml` causal forest is the outside check.
+3. **Used 5-fold cross-validation, repeated 10 times.** Every customer is scored by models that never saw them. Repeating shows how much the answer depends on the random split.
+4. **Fixed the rule for choosing a method before running it.** The rule picks the simplest method within one standard error of the highest. It is in the commit before the results.
+5. **Did not tune the models.** All settings were fixed in advance. Tuning on data this noisy would mostly reward luck.
+
+### What was found
+
+- **No uplift method beat sending everyone the men's email.** The chosen one was 3.4 visits per 1,000 behind, and the interval (8.4 behind to 1.7 ahead) includes zero, so it is not shown to be worse either.
+- **At 50% volume the chosen method did worse than the LightGBM likely visitors model,** by 7.1 per 1,000 (0.4 to 13.7). At 10% it beat a random pick by 4.6 (0.3 to 8.9). These are 2 of 16 intervals in that table, and some would miss zero by luck, so neither is a firm finding.
+- **The reason is in the customers.** The men's email added about 65 visits per 1,000 both for people who had only bought men's items and for people who had only bought women's items. The women's email matched it for women's only buyers and did little for men's only buyers. So no large group is better off with the women's email, and choosing per person has little to gain.
+- **One pattern is solid.** How well the women's email works depends on past purchases. It is far past the strict cutoff for 18 tests. No other customer trait passed.
+- **Predictions were exaggerated.** For the men's email, predicted lift said almost nothing about real lift. For the women's email it pointed the right way, but was too spread out.
+
+### Three hard questions
+
+**1. Your ML did not win. Isn't this a failed project?**
+The question was whether targeting is worth it here, and the answer so far is no. A company that knows this saves the cost of building and running a model. The data also shows why: the better email works about equally well for the two main groups. Targeting pays when customers respond differently, and that should be checked before building a model.
+
+**2. Why did the simple logistic version do about as well as LightGBM and the causal forest?**
+The real pattern is one simple split on past purchases, which a simple model can learn. The rest is mostly noise, and flexible models fit noise. In a test on artificial data, LightGBM's predicted lift for one person was off by about 27 visits per 1,000 on average, even with 30,000 customers.
+
+**3. You compared many methods and volumes. How do you know the final result will not be luck?**
+The method was chosen by a rule fixed before the comparison. The final test has one main comparison, written down before opening the held-back customers. The three volume comparisons use wider intervals. Everything else is reported but cannot decide the result.

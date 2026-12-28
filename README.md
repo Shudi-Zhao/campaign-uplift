@@ -2,7 +2,11 @@
 
 Most marketing models predict who will buy. Some of those people would have bought anyway. This project asks a different question: whose behavior does an email change, which email should they get, and is targeting worth it at all?
 
-**Status:** phase 2 of 6. The data is checked, the held-back customers are set aside, and the measuring tools are tested. No targeting model has been built yet.
+**Status:** phase 3 of 6. Seven targeting policies were compared on the development customers. The final test on held-back customers has not been run.
+
+**So far, on development customers only:** the uplift models did not beat sending everyone the men's email. The men's email worked for every group of customers, so there was little to gain from choosing between emails.
+
+![Extra visits from each email by what customers bought before](docs/results/phase3-who-responds.png)
 
 ## Run it
 
@@ -13,10 +17,12 @@ make setup    # environment
 make data     # download both files and check them
 make phase1   # data checks, average effects, split
 make phase2   # test the measuring tools on data with known answers
+make phase3   # compare targeting methods, development customers only (about 90 seconds)
+make charts
 make test
 ```
 
-Results: [phase 1](docs/results/phase1.md), [phase 2](docs/results/phase2.md). Reasoning: [docs/explain.md](docs/explain.md).
+Results: [phase 1](docs/results/phase1.md), [phase 2](docs/results/phase2.md), [phase 3](docs/results/phase3.md). Plan for the final test: [docs/analysis-plan.md](docs/analysis-plan.md). Reasoning: [docs/explain.md](docs/explain.md).
 
 ## Data
 
