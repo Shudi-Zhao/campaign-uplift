@@ -5,17 +5,21 @@ import numpy as np
 from uplift.data import MENS, NONE, WOMENS
 
 
+def ranking(score, seed) -> np.ndarray:
+    """Place of each customer, 0 for the highest score. Ties are broken at random."""
+    score = np.asarray(score, float)
+    shuffle = np.random.default_rng(seed).random(len(score))
+    place = np.empty(len(score), int)
+    place[np.lexsort((shuffle, -score))] = np.arange(len(score))
+    return place
+
+
 def top_share(score, share: float, seed) -> np.ndarray:
-    """True for the highest-scoring share of customers. Ties are broken at random.
+    """True for the highest-scoring share of customers.
 
     With one equal score for everyone, this is random selection at the same volume.
     """
-    score = np.asarray(score, float)
-    shuffle = np.random.default_rng(seed).random(len(score))
-    order = np.lexsort((shuffle, -score))
-    picked = np.zeros(len(score), bool)
-    picked[order[: round(len(score) * share)]] = True
-    return picked
+    return ranking(score, seed) < round(len(score) * share)
 
 
 def random_pick(n: int, share: float, seed) -> np.ndarray:

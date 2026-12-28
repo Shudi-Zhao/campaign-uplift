@@ -3,7 +3,7 @@ UPLIFT_LOCAL_DIR ?= $(HOME)/data_projects/campaign-uplift-local
 export UPLIFT_LOCAL_DIR
 PY := $(UPLIFT_LOCAL_DIR)/venv/bin/python
 
-.PHONY: setup data phase1 phase2 phase3 charts test
+.PHONY: setup data phase1 phase2 phase3 final-test scale phase4 charts test
 
 setup:
 	/opt/homebrew/bin/python3.13 -m venv $(UPLIFT_LOCAL_DIR)/venv
@@ -21,6 +21,15 @@ phase2:
 
 phase3:
 	$(PY) -I -m uplift.phase3
+
+# Opens the held-back customers. Each run is logged, so it needs a reason.
+final-test:
+	$(PY) -I -m uplift.final_test $(REASON)
+
+scale:
+	$(PY) -I -m uplift.scale
+
+phase4: final-test scale charts
 
 charts:
 	$(PY) -I -m uplift.charts
