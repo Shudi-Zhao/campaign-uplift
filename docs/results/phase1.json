@@ -1,0 +1,810 @@
+{
+ "made_on": "2026-12-27",
+ "code_version": "48c9e2c",
+ "hillstrom": {
+  "quality": {
+   "rows": 64000,
+   "missing_values": 0,
+   "rows_identical_to_an_earlier_row": 6562,
+   "customers_at_lowest_history_29.99": 7947,
+   "bought_without_visit": 0,
+   "spend_and_purchase_disagree": 0,
+   "no_past_mens_or_womens_purchase": 0,
+   "history_bands_overlap": false,
+   "recency_range": [
+    1,
+    12
+   ],
+   "largest_spend": 499.0,
+   "buyers": 578
+  },
+  "groups": {
+   "Mens E-Mail": {
+    "customers": 21307,
+    "visit": 0.18275684047496127,
+    "conversion": 0.01253109306800582,
+    "spend": 1.422616511005773
+   },
+   "Womens E-Mail": {
+    "customers": 21387,
+    "visit": 0.151400383410483,
+    "conversion": 0.008837144059475383,
+    "spend": 1.0772015710478329
+   },
+   "No E-Mail": {
+    "customers": 21306,
+    "visit": 0.10616727682343002,
+    "conversion": 0.005726086548390125,
+    "spend": 0.6527893551112361
+   }
+  },
+  "balance": {
+   "group_size_p": 0.9036929575604196,
+   "joint_p": 0.8887532974792363,
+   "table": [
+    {
+     "feature": "recency",
+     "Mens E-Mail": 5.773642464917633,
+     "No E-Mail": 5.749694921618324,
+     "Womens E-Mail": 5.767849628278861,
+     "largest_gap": 0.006831532454259954
+    },
+    {
+     "feature": "history",
+     "Mens E-Mail": 242.83593091472284,
+     "No E-Mail": 240.8826532432179,
+     "Womens E-Mail": 242.53663346892975,
+     "largest_gap": 0.00761286832154239
+    },
+    {
+     "feature": "mens",
+     "Mens E-Mail": 0.5509456985967053,
+     "No E-Mail": 0.5532244438186427,
+     "Womens E-Mail": 0.548931593958947,
+     "largest_gap": 0.008630731202832915
+    },
+    {
+     "feature": "womens",
+     "Mens E-Mail": 0.551415027925095,
+     "No E-Mail": 0.5476391626771802,
+     "Womens E-Mail": 0.5501005283583486,
+     "largest_gap": 0.007588929691887142
+    },
+    {
+     "feature": "newbie",
+     "Mens E-Mail": 0.5015253203172666,
+     "No E-Mail": 0.5019712756969867,
+     "Womens E-Mail": 0.5032496376303361,
+     "largest_gap": 0.0034485982907791336
+    },
+    {
+     "feature": "zip_code_Rural",
+     "Mens E-Mail": 0.1522035011967898,
+     "No E-Mail": 0.14732939078193935,
+     "Womens E-Mail": 0.14873521297984757,
+     "largest_gap": 0.01365900039927897
+    },
+    {
+     "feature": "zip_code_Surburban",
+     "Mens E-Mail": 0.44590979490308347,
+     "No E-Mail": 0.4517506805594668,
+     "Womens E-Mail": 0.45120867816898114,
+     "largest_gap": 0.01174335672606268
+    },
+    {
+     "feature": "zip_code_Urban",
+     "Mens E-Mail": 0.4018867039001267,
+     "No E-Mail": 0.4009199286585938,
+     "Womens E-Mail": 0.40005610885117127,
+     "largest_gap": 0.003735101342310665
+    },
+    {
+     "feature": "channel_Multichannel",
+     "Mens E-Mail": 0.1209461679260337,
+     "No E-Mail": 0.12231296348446447,
+     "Womens E-Mail": 0.12058727264225931,
+     "largest_gap": 0.00528289712504171
+    },
+    {
+     "feature": "channel_Phone",
+     "Mens E-Mail": 0.43366029943211154,
+     "No E-Mail": 0.4377640101379893,
+     "Womens E-Mail": 0.4420442324776733,
+     "largest_gap": 0.016899120365944938
+    },
+    {
+     "feature": "channel_Web",
+     "Mens E-Mail": 0.4453935326418548,
+     "No E-Mail": 0.4399230263775462,
+     "Womens E-Mail": 0.43736849488006735,
+     "largest_gap": 0.016161676963050382
+    }
+   ]
+  },
+  "effects": [
+   {
+    "email": "Mens E-Mail",
+    "versus": "No E-Mail",
+    "outcome": "visit",
+    "diff": 0.07658956365153125,
+    "low": 0.06995334548485052,
+    "high": 0.08322578181821197,
+    "se": 0.0033858878117283653,
+    "boot_low": 0.0702522385429554,
+    "boot_high": 0.08325393636261734
+   },
+   {
+    "email": "Mens E-Mail",
+    "versus": "No E-Mail",
+    "outcome": "conversion",
+    "diff": 0.006805006519615695,
+    "low": 0.005000129025231786,
+    "high": 0.008609884013999603,
+    "se": 0.0009208727857351216,
+    "boot_low": 0.005021572253602555,
+    "boot_high": 0.008588491064620295
+   },
+   {
+    "email": "Mens E-Mail",
+    "versus": "No E-Mail",
+    "outcome": "spend",
+    "diff": 0.7698271558945368,
+    "low": 0.48514912892878365,
+    "high": 1.0545051828602898,
+    "se": 0.14524656024868676,
+    "boot_low": 0.49787424215241644,
+    "boot_high": 1.0733349318467549
+   },
+   {
+    "email": "Womens E-Mail",
+    "versus": "No E-Mail",
+    "outcome": "visit",
+    "diff": 0.045233106587052985,
+    "low": 0.03889367736347529,
+    "high": 0.051572535810630676,
+    "se": 0.003234462099090751,
+    "boot_low": 0.03933424241601879,
+    "boot_high": 0.051359567157582255
+   },
+   {
+    "email": "Womens E-Mail",
+    "versus": "No E-Mail",
+    "outcome": "conversion",
+    "diff": 0.003111057511085258,
+    "low": 0.0014986400681705587,
+    "high": 0.004723474953999957,
+    "se": 0.0008226770775551195,
+    "boot_low": 0.001468660898378657,
+    "boot_high": 0.004660072691589593
+   },
+   {
+    "email": "Womens E-Mail",
+    "versus": "No E-Mail",
+    "outcome": "spend",
+    "diff": 0.4244122159365967,
+    "low": 0.16896450721722805,
+    "high": 0.6798599246559653,
+    "se": 0.13033285852919116,
+    "boot_low": 0.1739500759507801,
+    "boot_high": 0.6724688441093415
+   },
+   {
+    "email": "Mens E-Mail",
+    "versus": "Womens E-Mail",
+    "outcome": "visit",
+    "diff": 0.03135645706447826,
+    "low": 0.0242849053674253,
+    "high": 0.03842800876153122,
+    "se": 0.003608000837174793,
+    "boot_low": 0.024793007705767874,
+    "boot_high": 0.03862061311351525
+   },
+   {
+    "email": "Mens E-Mail",
+    "versus": "Womens E-Mail",
+    "outcome": "conversion",
+    "diff": 0.003693949008530437,
+    "low": 0.0017434670368180131,
+    "high": 0.005644430980242861,
+    "se": 0.0009951621494566109,
+    "boot_low": 0.0017281905363575763,
+    "boot_high": 0.005709089431779908
+   },
+   {
+    "email": "Mens E-Mail",
+    "versus": "Womens E-Mail",
+    "outcome": "spend",
+    "diff": 0.34541493995794004,
+    "low": 0.032570555562908665,
+    "high": 0.6582593243529714,
+    "se": 0.15961741484165423,
+    "boot_low": 0.03601047649898287,
+    "boot_high": 0.6708994441730368
+   }
+  ],
+  "smallest_gaps": [
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 0.25,
+    "outcome": "visit",
+    "gap": 0.01130402741071975
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 0.25,
+    "outcome": "conversion",
+    "gap": 0.003117607266020507
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 0.25,
+    "outcome": "spend",
+    "gap": 0.5000489675603511
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 0.5,
+    "outcome": "visit",
+    "gap": 0.01598630887367709
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 0.5,
+    "outcome": "conversion",
+    "gap": 0.004408962477759106
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 0.5,
+    "outcome": "spend",
+    "gap": 0.7071760317745125
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 1.0,
+    "outcome": "visit",
+    "gap": 0.0226080548214395
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 1.0,
+    "outcome": "conversion",
+    "gap": 0.006235214532041014
+   },
+   {
+    "held_back_share": 0.2,
+    "customers": 12800,
+    "differ": 1.0,
+    "outcome": "spend",
+    "gap": 1.0000979351207022
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 0.25,
+    "outcome": "visit",
+    "gap": 0.00922969973156597
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 0.25,
+    "outcome": "conversion",
+    "gap": 0.0025455156733811793
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 0.25,
+    "outcome": "spend",
+    "gap": 0.408288272309466
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 0.5,
+    "outcome": "visit",
+    "gap": 0.013052766537011911
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 0.5,
+    "outcome": "conversion",
+    "gap": 0.003599902788528945
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 0.5,
+    "outcome": "spend",
+    "gap": 0.5774068120579263
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 1.0,
+    "outcome": "visit",
+    "gap": 0.01845939946313194
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 1.0,
+    "outcome": "conversion",
+    "gap": 0.005091031346762359
+   },
+   {
+    "held_back_share": 0.3,
+    "customers": 19200,
+    "differ": 1.0,
+    "outcome": "spend",
+    "gap": 0.816576544618932
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 0.25,
+    "outcome": "visit",
+    "gap": 0.007993154436838545
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 0.25,
+    "outcome": "conversion",
+    "gap": 0.002204481238879553
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 0.25,
+    "outcome": "spend",
+    "gap": 0.35358801588725625
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 0.5,
+    "outcome": "visit",
+    "gap": 0.01130402741071975
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 0.5,
+    "outcome": "conversion",
+    "gap": 0.003117607266020507
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 0.5,
+    "outcome": "spend",
+    "gap": 0.5000489675603511
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 1.0,
+    "outcome": "visit",
+    "gap": 0.01598630887367709
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 1.0,
+    "outcome": "conversion",
+    "gap": 0.004408962477759106
+   },
+   {
+    "held_back_share": 0.4,
+    "customers": 25600,
+    "differ": 1.0,
+    "outcome": "spend",
+    "gap": 0.7071760317745125
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 0.25,
+    "outcome": "visit",
+    "gap": 0.007149294670170014
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 0.25,
+    "outcome": "conversion",
+    "gap": 0.0019717479621030533
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 0.25,
+    "outcome": "spend",
+    "gap": 0.3162587358212722
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 0.5,
+    "outcome": "visit",
+    "gap": 0.010110629483956118
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 0.5,
+    "outcome": "conversion",
+    "gap": 0.0027884727095876492
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 0.5,
+    "outcome": "spend",
+    "gap": 0.44725739341741294
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 1.0,
+    "outcome": "visit",
+    "gap": 0.014298589340340027
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 1.0,
+    "outcome": "conversion",
+    "gap": 0.003943495924206107
+   },
+   {
+    "held_back_share": 0.5,
+    "customers": 32000,
+    "differ": 1.0,
+    "outcome": "spend",
+    "gap": 0.6325174716425443
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 0.25,
+    "outcome": "visit",
+    "gap": 0.0065263832685059555
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 0.25,
+    "outcome": "conversion",
+    "gap": 0.0017999513942644726
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 0.25,
+    "outcome": "spend",
+    "gap": 0.28870340602896316
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 0.5,
+    "outcome": "visit",
+    "gap": 0.00922969973156597
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 0.5,
+    "outcome": "conversion",
+    "gap": 0.0025455156733811793
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 0.5,
+    "outcome": "spend",
+    "gap": 0.408288272309466
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 1.0,
+    "outcome": "visit",
+    "gap": 0.013052766537011911
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 1.0,
+    "outcome": "conversion",
+    "gap": 0.003599902788528945
+   },
+   {
+    "held_back_share": 0.6,
+    "customers": 38400,
+    "differ": 1.0,
+    "outcome": "spend",
+    "gap": 0.5774068120579263
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 0.25,
+    "outcome": "visit",
+    "gap": 0.006042256808802094
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 0.25,
+    "outcome": "conversion",
+    "gap": 0.0016664311794236774
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 0.25,
+    "outcome": "spend",
+    "gap": 0.2672874161744101
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 0.5,
+    "outcome": "visit",
+    "gap": 0.008545041526349098
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 0.5,
+    "outcome": "conversion",
+    "gap": 0.0023566895747023572
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 0.5,
+    "outcome": "spend",
+    "gap": 0.3780014890055125
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 1.0,
+    "outcome": "visit",
+    "gap": 0.012084513617604188
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 1.0,
+    "outcome": "conversion",
+    "gap": 0.003332862358847355
+   },
+   {
+    "held_back_share": 0.7,
+    "customers": 44800,
+    "differ": 1.0,
+    "outcome": "spend",
+    "gap": 0.5345748323488202
+   }
+  ],
+  "split": {
+   "seed": 20261227,
+   "held_back": 32001,
+   "development": 31999,
+   "held_back_by_group": {
+    "Mens E-Mail": 10654,
+    "No E-Mail": 10653,
+    "Womens E-Mail": 10694
+   },
+   "fingerprint": "1cc35e224d1e4b4aeee4aca1d73181761bf60bafa58c0e591a277ebbe32f1eb7"
+  }
+ },
+ "criteo": {
+  "quality": {
+   "rows": 13979592,
+   "features": 12,
+   "missing_values": 0,
+   "rows_sharing_all_features_with_another_row": 2811714,
+   "converted_without_visit": 0,
+   "untreated_but_exposed": 0,
+   "share_of_1000_row_stretches_with_one_group_only": 0.9991415694971028,
+   "share_treated": 0.8500001287591226
+  },
+  "groups": {
+   "treated": {
+    "rows": 11882655,
+    "visit": 0.048543360048743316,
+    "conversion": 0.0030894610674129645
+   },
+   "untreated": {
+    "rows": 2096937,
+    "visit": 0.03820095691954503,
+    "conversion": 0.0019375880152813366
+   }
+  },
+  "balance": {
+   "group_size_p": 0.9989242531220275,
+   "table": [
+    {
+     "feature": "f0",
+     "untreated": 19.651704714743474,
+     "treated": 19.61475504093001,
+     "largest_gap": 0.0068656191932508215
+    },
+    {
+     "feature": "f1",
+     "untreated": 10.06793542552677,
+     "treated": 10.070336700396355,
+     "largest_gap": 0.023994397507219607
+    },
+    {
+     "feature": "f2",
+     "untreated": 8.448173104019592,
+     "treated": 8.446301578306452,
+     "largest_gap": 0.0062409892229001495
+    },
+    {
+     "feature": "f3",
+     "untreated": 4.232820995845126,
+     "treated": 4.169411678368263,
+     "largest_gap": 0.04883634021547789
+    },
+    {
+     "feature": "f4",
+     "untreated": 10.336525673121422,
+     "treated": 10.33924522768884,
+     "largest_gap": 0.007965660450298234
+    },
+    {
+     "feature": "f5",
+     "untreated": 4.039338816423102,
+     "treated": 4.026602473376325,
+     "largest_gap": 0.03055683082528609
+    },
+    {
+     "feature": "f6",
+     "untreated": -3.9998797255286616,
+     "treated": -4.1827923914504685,
+     "largest_gap": 0.040448068817128285
+    },
+    {
+     "feature": "f7",
+     "untreated": 5.080284299014889,
+     "treated": 5.105555292281528,
+     "largest_gap": 0.021269530040211815
+    },
+    {
+     "feature": "f8",
+     "untreated": 3.93465174741119,
+     "treated": 3.933391854158856,
+     "largest_gap": 0.02243333529712824
+    },
+    {
+     "feature": "f9",
+     "untreated": 15.886252509873302,
+     "treated": 16.05258874373006,
+     "largest_gap": 0.024001057721429544
+    },
+    {
+     "feature": "f10",
+     "untreated": 5.331898099926722,
+     "treated": 5.333659813881367,
+     "largest_gap": 0.01056346376139282
+    },
+    {
+     "feature": "f11",
+     "untreated": -0.17086774869134294,
+     "treated": -0.17098480630557866,
+     "largest_gap": 0.00515952826742243
+    }
+   ],
+   "guess_treatment": {
+    "lightgbm": {
+     "auc": 0.507395164299192
+    },
+    "logistic": {
+     "auc": 0.5092869905092458
+    },
+    "sd_of_auc_if_no_link": 0.00036156727607682175
+   },
+   "share_treated_lowest_band": 0.8464622702945319,
+   "share_treated_highest_band": 0.865454
+  },
+  "treated_minus_untreated": {
+   "visit": {
+    "raw": {
+     "diff": 0.010513405228124113,
+     "low": 0.010033541671108925,
+     "high": 0.010993268785139301,
+     "se": 0.00024483284427687996
+    },
+    "adjusted": {
+     "diff": 0.008918450111729143,
+     "low": 0.00843971944915776,
+     "high": 0.009397180774300526
+    }
+   },
+   "conversion": {
+    "raw": {
+     "diff": 0.001161603413268656,
+     "low": 0.0010481025759591421,
+     "high": 0.00127510425057817,
+     "se": 5.790965456752986e-05
+    },
+    "adjusted": {
+     "diff": 0.0010556389487536284,
+     "low": 0.0009387531589236669,
+     "high": 0.00117252473858359
+    }
+   }
+  },
+  "smallest_gaps": [
+   {
+    "test_rows": 1000000,
+    "differ": 0.1,
+    "gap": 0.0004846676226219581
+   },
+   {
+    "test_rows": 1000000,
+    "differ": 0.3,
+    "gap": 0.0008394689471648502
+   },
+   {
+    "test_rows": 1000000,
+    "differ": 0.5,
+    "gap": 0.001083749750675913
+   },
+   {
+    "test_rows": 2000000,
+    "differ": 0.1,
+    "gap": 0.0003427117625775491
+   },
+   {
+    "test_rows": 2000000,
+    "differ": 0.3,
+    "gap": 0.0005935941851357972
+   },
+   {
+    "test_rows": 2000000,
+    "differ": 0.5,
+    "gap": 0.0007663267978121683
+   },
+   {
+    "test_rows": 4000000,
+    "differ": 0.1,
+    "gap": 0.00024233381131097905
+   },
+   {
+    "test_rows": 4000000,
+    "differ": 0.3,
+    "gap": 0.0004197344735824251
+   },
+   {
+    "test_rows": 4000000,
+    "differ": 0.5,
+    "gap": 0.0005418748753379565
+   }
+  ],
+  "split": {
+   "seed": 20261228,
+   "test": 4000000,
+   "training_pool": 9979592,
+   "fingerprint": "3274babae1f70460584b9df30670b88b19a40c3a7ac33c062fb2aa4591d46536"
+  }
+ }
+}
