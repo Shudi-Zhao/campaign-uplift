@@ -43,6 +43,12 @@ Results: [phase 1](docs/results/phase1.md), [phase 2](docs/results/phase2.md), [
 Neither file is stored here. `make data` fetches them from the source.
 
 - **Hillstrom email test**, by Kevin Hillstrom, [MineThatData](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html). 64,000 past customers of one retailer, 2008. It tests emails, not discounts.
-- **Criteo uplift v2.1**, from [Criteo](https://huggingface.co/datasets/criteo/criteo-uplift), described in Diemert and others, 2018. License CC BY-NC-SA 4.0, non-commercial use. Criteo changed the sampling, so the file cannot show how well the ads really worked. It is used here only to compare methods. The sample-size results and chart made from it are shared under the same license.
+- **Criteo uplift v2.1**, from [Criteo](https://huggingface.co/datasets/criteo/criteo-uplift), described in Diemert and others, 2018. License CC BY-NC-SA 4.0, non-commercial use. Criteo changed the sampling, so the file cannot show how well the ads really worked. It is used here only to compare methods.
+
+## License
+
+The code is under the [MIT license](LICENSE).
+
+The results made from Criteo's data are not. They are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), the same license as the data: the sample-size study (`docs/results/scale.md`, `scale.json` and `scale-sample-size.png`) and the Criteo parts of `docs/results/phase1.md` and `phase1.json`. The two datasets keep their owners' terms.
 
 Built with Claude Code.
