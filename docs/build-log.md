@@ -61,3 +61,26 @@
 
 - The main comparison uses 100% volume, because email is cheap and the men's email for everyone is the baseline to beat. The uplift model looked best at 10%, so choosing 10% as the main test would have been picking the flattering result.
 - The simple rule sends to the most recent customers first when not everyone is emailed. The original plan did not say how to pick them, and recency is a common choice.
+
+## 2026-12-27 and 2026-12-28, phase 4
+
+**Order of work.** The scoring script was rehearsed on a split of the development customers and committed (`d1eace6`). Then the held-back customers were opened once, as `docs/results/held-back-openings.csv` shows. The sample-size study was committed in the same version, before it ran.
+
+**Final test.** No clear difference between the uplift model and the men's email for everyone. The customer pattern from phase 3 held.
+
+**Surprises**
+
+- The sign flipped. The uplift model was 3.4 behind in development and 3.1 ahead in the final test. Both intervals include zero.
+- The women's email had a small real effect on men's only buyers this time, 13 per 1,000 (1 to 25). The phase 3 chart title said the women's email "did not" work for every group, which was too strong. The title was changed.
+- On Criteo, a likely visitors model trained on 10,000 rows was about as good as one trained on 3 million.
+- Larger trees hurt the uplift models even with 1 million rows.
+
+**Changes after seeing results.** Two checks were added to the sample-size study and are labeled in the report: the 10% comparison without weights, and larger trees. The main test and its definition did not change. The rerun gave identical numbers for all 192 results from the first run.
+
+**Limits**
+
+- Only one learner family was tried with two sizes of trees. A tuned model could need less data.
+- Repeats at 1 and 3 million rows overlap, because they are drawn from the same 10 million. Their spread is a little too small.
+- Weights fix only differences that the 12 features can see.
+
+**Before publishing.** The Criteo license is non-commercial and share-alike. Check what that means for showing its chart on a personal site.

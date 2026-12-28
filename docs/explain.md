@@ -141,3 +141,31 @@ No. It could be up to about 9 visits per 1,000 better, or about 2 worse. The tes
 
 **3. If the women's email clearly works better for some customers, why does targeting not win?**
 It works better for women's buyers than for men's buyers. But what matters for the choice is whether it beats the men's email for the same person. For women's only buyers the two emails were about equal, 81 and 76 visits per 1,000. A difference between customers is only useful if it changes which email is best.
+
+## Phase 4, part 2: how much data does uplift need?
+
+### What was done and why
+
+The email data is too small to show whether uplift would win with more customers. Criteo has about 14 million rows, so models were trained on random samples from 10,000 to 3 million rows, up to 20 times per size. Every model was scored on the same 4 million rows that no model trained on.
+
+The rival is the common approach, which ranks people by their chance of visiting. Results are shown as the share of all extra visits captured, because Criteo changed the sampling and the real size of the effect cannot be known. The main test, treating the top 30%, and the meaning of "reliably better" were fixed before any result was seen.
+
+### What was found
+
+- **At 30%, the main test, uplift never reliably won.** Likely visitors captured about 92% of the possible gain with only 10,000 rows. Uplift caught up at about 1 million rows and never clearly passed it.
+- **At 10%, uplift won with enough data.** The logistic two-model learner was reliably better from 100,000 rows, and the LightGBM versions from 300,000. At 3 million rows they captured 72% to 76%, against about 64% for likely visitors.
+- **With little data uplift was worse and unstable.** At 10,000 rows and 30% treated, it was 19 to 26 points behind, and some samples were far worse than others.
+- **Why:** an uplift model estimates a difference between two groups. That is a much smaller signal than the visit rate itself, so it needs far more data.
+
+**Two checks were added after seeing the first results.** Without the weights for uneven treatment, the 30% answer is the same. The 10% win stays, although the LightGBM versions then need 1 million rows. Larger trees made uplift worse, not better, at 1 million rows. A full rerun gave exactly the same numbers.
+
+### Three hard questions
+
+**1. Uplift won at 10%. Why is that not the headline?**
+Because 30% was fixed as the main test before the results. Three volumes, three methods and six sizes give many chances to find a win. The 10% result is large, grows steadily with data and survives the check without weights, so I believe it. But I report it as the second finding.
+
+**2. How can predicting visits work so well for finding people the ad changes?**
+In this data the two go together. People with almost no chance of visiting also cannot be moved much by an ad. The likely visitors model removes them, and that is most of the work when 30% are treated. When only 10% are treated, you have to choose among active people, and then it matters who would have come anyway.
+
+**3. Does this mean a company needs 100,000 customers for uplift?**
+No. That number belongs to this data, where about 5% visit and only 15% were untreated. The general lesson is the shape: uplift needs far more data than predicting visits, and it helps most when you can reach only a few people. A company should run its own calculation with its own rates.

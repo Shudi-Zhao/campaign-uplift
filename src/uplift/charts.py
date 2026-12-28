@@ -129,9 +129,9 @@ def sample_size(scale):
         ax.set_xticks([1e4, 3e4, 1e5, 3e5, 1e6, 3e6], ["10K", "30K", "100K", "300K", "1M", "3M"])
         ax.set_title(title, fontsize=12, loc="left"), ax.grid(axis="y", color=GRID), ax.set_ylim(0, 100)
     axes[0].set_ylabel("Share of all extra visits captured, %")
-    fig.supxlabel("People in the training data", fontsize=11, color=SOFT, y=0.09)
+    fig.supxlabel("Rows of training data", fontsize=11, color=SOFT, y=0.09)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.07, 0.86), ncols=3, frameon=False, fontsize=10)
-    finish(fig, "Uplift models needed a lot of data, and paid off only for small groups", "Average result by training size. Vertical lines show the best and worst repeat.",
+    finish(fig, "Uplift needed a lot of data, and won only when reaching few people", "Average result by training size. Vertical lines show the best and worst repeat.",
            "scale-sample-size.png", "Data: Criteo uplift v2.1 (Diemert and others, 2018), CC BY-NC-SA 4.0. Sampling was changed by Criteo, "
            "so this does not show how well the ads worked.\nScored on 4 million test rows. Error from the test rows is not drawn.")
 

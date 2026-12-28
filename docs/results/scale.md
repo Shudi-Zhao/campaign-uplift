@@ -1,6 +1,6 @@
 # Sample-size study (Criteo)
 
-Made by `make scale` on 2026-12-28, code version `5ebe0d5`. Scored on the same 4,000,000 test rows every time.
+Made by `make scale` on 2026-12-28, code version `15ec36b`. Scored on the same 4,000,000 test rows every time.
 
 Numbers are the share of all extra visits in this file that a policy captures. Random picks capture the same share as they treat, so 30% at 30%. Criteo changed the sampling, so this says nothing about how well the ads really worked.
 
@@ -76,9 +76,20 @@ Uplift minus likely visitors, in percentage points of extra visits captured:
 | 1,000,000 | 10 | -1.0 (-4.1 to +2.1), wins 40% | -4.0 (-7.5 to -0.6), wins 0% | -0.6 (-3.9 to +2.7), wins 30% |
 | 3,000,000 | 5 | -0.3 (-2.6 to +2.0), wins 20% | -2.6 (-5.7 to +0.4), wins 0% | -0.1 (-3.3 to +3.1), wins 40% |
 
-## Does the weighting matter?
+## Checks added after seeing the first results
 
-Same comparison at 30%, without weights for the chance of treatment:
+**Without weights for the chance of treatment, top 10%:**
+
+| Training rows | X-learner, LightGBM | two-model, LightGBM | two-model, logistic |
+|---|---|---|---|
+| 10,000 | -13.5 (-20.3 to -6.7), wins 15% | -12.9 (-17.7 to -8.2), wins 0% | -9.4 (-14.9 to -3.9), wins 5% |
+| 30,000 | -3.4 (-8.9 to +2.0), wins 35% | -7.1 (-11.8 to -2.3), wins 10% | +3.0 (-1.4 to +7.4), wins 85% |
+| 100,000 | -2.4 (-6.5 to +1.6), wins 15% | -3.1 (-7.1 to +1.0), wins 25% | +5.5 (+1.6 to +9.4), wins 95% **reliable** |
+| 300,000 | +2.1 (-1.5 to +5.8), wins 85% | +3.0 (-0.6 to +6.6), wins 95% | +9.7 (+6.2 to +13.2), wins 100% **reliable** |
+| 1,000,000 | +6.2 (+2.4 to +9.9), wins 100% **reliable** | +6.2 (+2.7 to +9.7), wins 100% **reliable** | +11.6 (+7.7 to +15.5), wins 100% **reliable** |
+| 3,000,000 | +7.8 (+4.1 to +11.5), wins 100% **reliable** | +6.2 (+2.7 to +9.7), wins 100% **reliable** | +11.7 (+7.9 to +15.4), wins 100% **reliable** |
+
+**Without weights for the chance of treatment, top 30%:**
 
 | Training rows | X-learner, LightGBM | two-model, LightGBM | two-model, logistic |
 |---|---|---|---|
@@ -88,3 +99,11 @@ Same comparison at 30%, without weights for the chance of treatment:
 | 300,000 | -7.3 (-10.7 to -3.8), wins 0% | -8.0 (-11.5 to -4.4), wins 0% | -2.4 (-5.6 to +0.8), wins 10% |
 | 1,000,000 | -2.5 (-5.9 to +0.9), wins 10% | -4.1 (-7.6 to -0.6), wins 0% | -1.8 (-5.3 to +1.7), wins 0% |
 | 3,000,000 | -1.0 (-3.7 to +1.8), wins 20% | -3.0 (-6.4 to +0.3), wins 0% | -1.2 (-4.5 to +2.1), wins 0% |
+
+**Larger trees (300 trees of 31 leaves), 1,000,000 training rows, 5 repeats:**
+
+| Treated | X-learner, LightGBM | two-model, LightGBM |
+|---|---|---|
+| 10% | +2.9 (-1.1 to +6.9), wins 100% | +2.3 (-1.8 to +6.3), wins 100% |
+| 30% | -7.0 (-11.0 to -3.0), wins 0% | -9.4 (-13.8 to -5.0), wins 0% |
+| 50% | -7.4 (-11.3 to -3.6), wins 0% | -10.9 (-15.3 to -6.5), wins 0% |
