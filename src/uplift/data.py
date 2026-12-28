@@ -63,6 +63,18 @@ def load_hillstrom_raw() -> pd.DataFrame:
     return df
 
 
+# Short codes for who got what.
+NONE, MENS, WOMENS = 0, 1, 2
+EMAIL_CODES = {"No E-Mail": NONE, "Mens E-Mail": MENS, "Womens E-Mail": WOMENS}
+
+
+def hillstrom_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Pre-email columns as numbers. history_segment is left out: it repeats history."""
+    x = df[["recency", "history", "mens", "womens", "newbie"]].astype(float)
+    dummies = pd.get_dummies(df[["zip_code", "channel"]], dtype=float)
+    return x.join(dummies)
+
+
 CRITEO_FEATURES = [f"f{i}" for i in range(12)]
 CRITEO_FLAGS = ["treatment", "conversion", "visit", "exposure"]
 

@@ -11,8 +11,8 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from uplift import config, data, evaluate, policy
+from uplift.data import MENS, NONE, WOMENS
 
-NONE, MENS, WOMENS = 0, 1, 2
 
 # Three kinds of customer: bought men's before, women's before, or both.
 KIND_SHARE = np.array([0.45, 0.45, 0.10])
@@ -129,8 +129,7 @@ def shuffled_real_data(tests: int = 2000, seed: int = 5) -> dict:
     The policy is the fixed "match past purchases" rule. Its real result is not looked at.
     """
     df = data.load_hillstrom_dev()
-    codes = {"No E-Mail": NONE, "Mens E-Mail": MENS, "Womens E-Mail": WOMENS}
-    assigned = df["segment"].map(codes).to_numpy()
+    assigned = df["segment"].map(data.EMAIL_CODES).to_numpy()
     chosen = np.where(df["mens"] == 1, MENS, WOMENS)
     nobody = np.full(len(df), NONE)
     rng = np.random.default_rng(seed)

@@ -21,16 +21,9 @@ MENS, WOMENS, NONE = "Mens E-Mail", "Womens E-Mail", "No E-Mail"
 OUTCOMES = ["visit", "conversion", "spend"]
 
 
-def hillstrom_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Pre-email columns as numbers. history_segment is left out: it repeats history."""
-    x = df[["recency", "history", "mens", "womens", "newbie"]].astype(float)
-    dummies = pd.get_dummies(df[["zip_code", "channel"]], dtype=float)
-    return x.join(dummies)
-
-
 def hillstrom_report() -> dict:
     df = data.load_hillstrom_raw()
-    x, group = hillstrom_features(df), df["segment"]
+    x, group = data.hillstrom_features(df), df["segment"]
     by_group = {g: df[group == g] for g in (MENS, WOMENS, NONE)}
 
     band_edges = df.groupby("history_segment")["history"].agg(["min", "max"]).sort_index()
